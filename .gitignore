@@ -14,6 +14,23 @@ litteraturlista/
 # that uses it. Filer/ is already outside Vault-Audit.ps1's scope and the linter's.
 **/Filer/Webbsidor/
 
+# Research papers collected for the HT100X thesis literature study - IEEE, Elsevier and
+# similar copyrighted PDFs, named with the corpus key they are tracked under. Same
+# reasoning as Canvas and Webbsidor above, and the sharpest case of it: these are
+# published papers under a publisher's licence, and this repository and the site built
+# from it are public. The corpus that tracks them lives outside this vault; this folder
+# holds only the author's downloaded copies, which stay local.
+**/Filer/Källor/
+
+# The AI guide that sits directly in a `Filer/` folder. Every other rule here covers a
+# *subfolder* of `Filer/`, so a file at `Filer/`'s own root was covered by nothing - found
+# 2026-10-31, when `Filer/_AI-GUIDE.md` turned out to be neither ignored nor tracked while
+# carrying Ericsson equipment designations taken from the approved thesis proposal. The
+# guide is an authored navigation aid for a local AI reader (`Meta/Vault Standard.md` §4),
+# not published content, and its sibling `Filer/Canvas/_AI-GUIDE.md` is already excluded by
+# the Canvas rule above, so excluding it changes nothing about how the vault is read.
+**/Filer/_AI-GUIDE.md
+
 # Text-extractor plugin OCR cache: derived data regenerated on demand, not authored
 # content, and nothing a public repo should carry.
 .obsidian/plugins/text-extractor/cache/
@@ -38,3 +55,9 @@ Meta/Obsidian Plugins/Scripts/sr-baseline.json
 # that worse than untidy: a note deleted on purpose would be republished. Deletions belong in
 # Google Drive's cloud trash, per steering/environment.md.
 .trash/
+
+# The author's own thesis material: the approved proposal and its summary. Not
+# third-party Canvas material, so it does not belong in Filer/Canvas/, but it must stay
+# out of git all the same: this repository and the site built from it are public, and the
+# proposal carries two personnummer and a full project description written for Ericsson.
+**/Filer/Eget arbete/

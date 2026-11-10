@@ -1230,3 +1230,251 @@ call per response, append at most 8 rows per call", so a cut-off response loses 
 file. After any failed or dropped run, list which output files exist and check them before re-running
 — a "Group wait channel dropped" result twice hid stages that had in fact finished.
 **Lesson:** a subagent's deliverable is the file on disk; measure that, not the pipeline's return.
+
+## 2026-10-30 - a completeness check reported 713 losses in a file that had lost 4 things
+
+**What happened:** converting the HT100X Canvas material, the per-page completeness diff — the check
+whose whole job is to find content the extractor silently dropped — reported **713 residual lines** on
+a 66-page example report, **125** on a 26-slide deck and 57 on another. Read as a result, that says the
+conversion is unusable. Read correctly, it says the *measurement* was broken: the normaliser stripped
+markdown emphasis but not bullet glyphs (`•`, `▪`, `o`), so every bulleted line on every slide read as
+missing; the comparison was line-by-line against a set of the output's lines, so a different line wrap
+read as loss; and justified prose breaks words with a hyphen (`styr-\nmetoder`), which the extractor
+correctly joins. After folding the output into one whitespace-normalised blob, de-hyphenating the PDF
+text and stripping bullet glyphs, the same three files reported 213, 7 and 3.
+
+**Why the checks missed it:** nothing was green — the check was *screaming*, and that is the failure
+mode. A number too large to act on gets explained away as "conversion noise" exactly as readily as a
+number too small gets trusted. Both are the same mistake: accepting a count without classifying it.
+The runbook already said *"beware your own normalizer or it will invent losses"*; it was read as a
+caution rather than as a step, so no fixture ever tested the normaliser itself.
+
+**Rule added:** a completeness diff is not finished when it produces a count — it is finished when
+**every residual carries a reason**. The classifier now labels each one (TOC dotted leader, running
+header, bare URL, math-italic glyph, short label, re-wrapped prose with ≥ 80 % of its words present)
+and the gate fails on the count of **UNEXPLAINED**, not on the total. On this batch that turned 269
+raw residuals into 0 unexplained and surfaced **5 real losses** — among them a four-row table that had
+lost the names of the three search tools it existed to list, which no count would have distinguished
+from the bullet-glyph noise burying it.
+
+**Lesson:** when one class of difference dominates a diff, fix the comparer before adjudicating
+anything it reports. An implausibly large count is a broken measurement until proven otherwise, and
+the proof is a reason per item.
+
+## 2026-10-30 - the guard checked destinations, so it could not see a file set to be deleted and moved
+
+**What happened:** the dry run of the HT100X restructure printed `62 move, 1 copy, 28 delete` with
+`problems=0`. It was wrong: one file — the new 2024 example report, which exists in Temp as two
+byte-identical copies — had its md5 in the duplicate-deletion list *and* in the keep-and-rename map.
+Apply would have deleted it and then thrown `FileNotFoundError` on the move, halfway through a
+62-action run against 1.2 GB of gitignored files. The script had three sanity checks: no duplicate
+destinations, no destination already present, no source moved twice. All three passed, because the
+conflict was between two **operations on one path**, which none of them compared.
+
+**Why the checks missed it:** the guards were written against the mistake that felt likely (two files
+landing on one name) and the action counts looked plausible — 28 deletions for "15 Temp duplicates plus
+superseded files" reads fine until you compute what it should be. The only reason it surfaced is that
+the dry-run report lists every action and the file appeared twice.
+
+**Rule added:** a manifest-driven mover asserts `moved_from ∩ deleted == ∅` before it writes anything,
+and the per-bucket counts are asserted against the plan's numbers rather than eyeballed. More
+generally: a guard over *destinations* says nothing about *sources*, and a plan that partitions a set
+must assert the partition is disjoint, not merely that each part looks right.
+
+**Lesson:** list every action in the dry run, and check the arithmetic of the partition. "0 problems"
+means only that the checks you wrote found nothing.
+
+## 2026-10-30 - the subagent timeout is about prompt length, not stage count
+
+**What happened:** two three-stage review pipelines failed with
+`stream timed out receiving the response after 300 s`, and in both cases one named stage took the whole
+call down with it — no stage's output was kept. The briefs were long: full file lists, six numbered
+attack angles, several hundred words each. Re-issued as a **single** stage with a short brief and an
+explicit `at most 4 tool calls` budget, it completed in under a minute; a **two**-stage version with
+equally short briefs also completed. This refines the 2026-10-25 entry, which blamed the stage count.
+
+**Why the checks missed it:** nothing to check — the call returns an error naming one stage, which
+makes the stage look like the variable. Stage count was the thing that changed between the failing and
+succeeding runs *as well*, so the obvious lesson was the wrong one.
+
+**Rule added:** keep a reviewer brief short enough to read in one screen and give it a **tool-call
+budget** in the prompt (`at most 10 tool calls`) plus a line budget on the answer. Where the question
+is mechanical — counts, hashes, name uniqueness, path lengths — write a script instead of
+commissioning a reviewer: it is faster, it is reproducible, and it is the only form of review that can
+re-measure the claim rather than read it for plausibility. Both false figures in this plan were found
+by a script, not by a subagent.
+
+**Lesson:** a reviewer that cannot reproduce a number can only check whether it sounds right. Spend
+subagents on the questions that need judgement, and scripts on the ones that need arithmetic.
+
+## 2026-10-30 - a rule applied outside its scope caused the exact failure the rule prevents
+
+**What happened:** `traps.md` **T1** says a `.ps1` file must be pure ASCII, because PowerShell 5.1
+mis-decodes it and Swedish literals then match nothing. Writing a **Python** generator for the HT100X
+proposal I carried that habit across, and built every Swedish string from single-character
+shorthands: `H = chr(0xF6)`, `A = chr(0xE5)`, then `"godk" + A + "nd"`. `å` and `ä` are one keystroke
+apart in my head and indistinguishable in that notation, so three strings came out wrong:
+
+- the output filename became `godkånd` instead of `godkänd` — **both files**, plus two frontmatter
+  fields, written and committed to disk under a misspelt name;
+- the heading list contained `"M" + A + "ls" + A + "ttning"` = `Målsåttning`, so the matcher never
+  fired and **three sections** came out as inline prose instead of headings;
+- the same construction appeared in a regex, where a non-match is silent by definition.
+
+Python source with a UTF-8 coding declaration handles `å ä ö` literals perfectly. The rule I was
+obeying **does not apply to `.py` at all** — it is specific to how PowerShell 5.1 loads a script.
+
+**Why the checks missed it:** every check I had was about *content*, and the content was right. The
+two-way verification passed — 132 of 132 text-layer lines present, word multiset identical — because
+the filename is not content and the heading level is not a word. The script printed `APPLIED ok`. It
+was caught only by listing the folder afterwards and reading the result, which is also how the
+heading problem surfaced one step later.
+
+**Rule added:** before applying a constraint, check **what it is a constraint on**. T1 is about
+`.ps1`; `.py`, `.md` and `.json` take literals. And where a non-ASCII literal genuinely cannot be
+used, prefer `\uXXXX` escapes over arithmetic on `chr()` shorthands — `\u00e4` is checkable by eye
+against a table, `A` is not. Then assert the result: a generator that derives a filename must print
+the name it wrote, and a structural transform must report its own counts (headings found, labels
+matched) so a silent zero is visible.
+
+**Lesson:** a safety habit carried outside its scope is not free — it replaced a class of error that
+could not occur here with one that did. The generalisation is uncomfortable and worth keeping: *every
+defensive rule has a scope, and obeying it beyond that scope is itself a defect.*
+
+## 2026-10-31 - four lessons from moving the thesis out of the vault
+
+**A verification list can substitute existence for correctness, and read as thorough.** The plan's
+first acceptance list had ten assertions. An adversarial *test-the-tests* pass, handed seven
+realistic implementation mistakes and asked only whether each would be caught, found **four misses**
+- and two of the assertions were worded so as to pass on the exact failure they existed to catch:
+
+- *"`course-material/` holds 36 `.md`"* - a flat copy of all 36 into one folder also totals 36. The
+  eight-folder structure was the point and nothing asserted it.
+- *"every asset link resolves on disk"* - the vault is on the same machine, so a link left pointing
+  at the vault **resolves by accident**. The assertion had to become *resolves to a target under
+  `course-material/assets/`*.
+- *"`PROJECT-CONTEXT.md` names the supervisor"* - nothing asserted that `TIMELINE.md`'s
+  "Do not assume. Ask." was superseded, so the folder could have contradicted itself. A path map
+  resolves stale **paths**; nothing was resolving stale **facts**.
+- *"the skills are in their end state"* - a finding citing a round number that does not exist would
+  pass. That is the phantom-citation failure already recorded here on 2026-10-31 for
+  `write-human-voice`, reappearing in a different shape within the same day.
+
+The general form: **an assertion about a count, a path's existence, or an end state is not an
+assertion about correctness.** Write what the expected value *is*. The cheap way to find these is to
+list the plausible mistakes first and ask of each whether the gate fires - which is a different
+question from "is the gate reasonable".
+
+**A key both sides carry can still be a broken test.** Matching the two course-material trees on the
+`source_file` frontmatter key scored **0 of 28** and looked like a finding about divergence. It was a
+broken test: one tree records its own former filename there, the other records the renamed PDF it was
+converted from. Re-matching on body word sets gave 26 of 28, eighteen of them exactly. `traps.md` T3
+says to treat an extreme count as a suspect measurement; the trap is sharper than that, because
+**both sides having the field is what makes the comparison feel safe.**
+
+**A copy between two trees carries the source's judgments, not the destination's.** The vault files
+three example proposals as current material in `02 Förslag på examensarbete`. The exjobb folder had
+deliberately retired the same three into `archive/` when the proposal was approved, and its own rules
+say "Never delete; move here". A straight copy of the vault tree would therefore have **promoted
+retired material back to live**, breaching an explicit instruction, and the first verification list
+would have passed it because it counted files without asking where they sat. The same shape applied
+in reverse to the blank KTH proposal form: the author deleted it and wrote "Do not recreate them", so
+copying the vault's copy in would have undone a deliberate deletion. **When two trees hold the same
+documents, the difference that matters is not the files - it is which tree's judgment about them is
+current.**
+
+**A rule family that covers every subfolder may not cover the folder.** `.gitignore` had rules for
+`Filer/Canvas/`, `Filer/Webbsidor/` and `Filer/Eget arbete/`, and a fourth was added for
+`Filer/Källor/`. All four name a *subfolder*. `Filer/_AI-GUIDE.md` sits at `Filer/`'s own root and was
+matched by none of them - untracked rather than ignored, in a public repository, carrying four
+Ericsson equipment designations. It was found only because the plan required a forbidden-string scan
+over the vault; no existing check looks for this, and `documentation-standard.md` already records that
+the work-identifier rule has no check. **Enumerating a family of rules is not the same as covering
+the space they are meant to cover.**
+
+## 2026-11-01 - two checks that could not see what they claimed to check
+
+**An audit asserted a source was not held without reading the file that owns that fact.** The
+2026-10-31 core-set audit told the author that two Spår 2 claims rested on "a paper nobody holds",
+and he went and downloaded it. `exjobb/corpus/SOURCES.md` had listed it since R01 as full text and
+in the notebook. The audit's agents had been handed the local PDF folder and the claim files — not
+`SOURCES.md`, which the corpus's own one-owner-per-fact table names as the owner of "is this source
+held". The PDF folder held only the core set, so anything outside it was invisible to the audit.
+**Before asserting an absence, read the owner of the fact, not the nearest place it might show up.**
+
+**A gate's pattern excluded the case its extra branch was written for.** `x09_verify.py`'s
+dead-reference gate gained a branch for `../`-relative paths after a reviewer found one such link by
+hand, and then reported 0 dead. Its regex required an alphanumeric first character, so no `../`
+path ever reached the branch, and 20 links in `exjobb/corpus/` pointed above `exjobb/` the whole
+time — left by the move of `corpus/` out of `query-notebooklm/`. A separate scan found them; the gate
+fired on all 20 once its character class admitted `.`. **A branch added to a check is not coverage
+until the check has fired on an instance of it.** The same restructure never ran
+`exjobb/corpus/validate.py`, which the folder's `AGENTS.md` requires whenever `corpus/` changes, and
+the validator failed for a day on the moved `LOCAL-ADAPTATION.md`. The folder's own validator is a
+gate the acceptance test should have called first.
+
+## 2026-11-01 - a forbidden-string scan only covers what was written before it ran
+
+The session that added `.gitignore` lines to keep four Ericsson equipment designations out of this
+public repository closed with a scan reporting **0 hits in all 651 tracked files** - and then
+hand-wrote `.kiro/steering/current-state.md`, a tracked file, naming all four in a paragraph about
+whether they were sensitive. No check ran on that file: the scan in `x10_closeout.py` covered only the
+files that script edited, and the session's final gates were the doc-hygiene and acceptance checks,
+neither of which looks for identifiers. It was found the next day by a scan over every tracked and
+every untracked-but-not-ignored file. It was never committed, and it is removed.
+
+The shape is the one `environment.md` already gives for the audit - run it last, after all your
+edits - applied to a check that `documentation-standard.md` records as having **no** automated
+enforcement at all. **A forbidden-string scan is evidence only about the files written before it
+ran.** Run it as the very last step, over every tracked file and every untracked file that is not
+ignored, and treat any write after it as unscanned. Writing the sentence that explains why a term is
+sensitive is the easiest way to leak it, because that is the one place the term is the subject.
+
+## 2026-11-01 - an audit's correction list was itself four-fifths wrong
+
+The 2026-10-31 core-set audit gave five corrections to make "today". A re-check before acting on them
+found four false. Three sentences reported absent from `hoefler2015` are in both the Markdown and a
+fresh `pdftotext` extraction of the PDF — one of them differs in the Markdown only by an *fi*
+ligature. `netbeheer2024`'s "wrong 15 %" was already recorded as 10 % by the corpus line, which
+already rejected the 15 %. A re-key the audit asked for is forbidden by the corpus's own README once a
+line cites the key. A source called missing had been held since R01.
+
+Two causes, both of the kind this file already warns about and neither caught by the audit's own nine
+gates. **The absences rested on one plain search of one extraction** (`traps.md` T17), run by a
+reviewer whose job was to find fault and who therefore stopped at the first negative. And **two
+findings compared the paper with what the audit assumed the corpus said**, without reading the corpus
+line they proposed to correct. The one finding that held — `dias2024`'s fabricated quote — is the one
+that was checked first-hand, twice.
+
+**A correction is a claim about two things: the source, and the record being corrected. Read both,
+and confirm any absence with a second, independent extraction, before writing a word of it.** A
+reviewer's negative is a lead, exactly as a chat answer is.
+
+## 2026-11-03 - a fix at the destination was undone by the tool that writes there
+
+On 2026-11-01 `yeo2020`'s Markdown in both `Källor/` folders was renamed, because its 269-character path
+crashed `Vault-Audit.ps1`, and every check passed (F114). Twenty minutes later the converter's pipeline,
+which writes those folders, re-deployed the long name beside the renamed file, and it rewrote the file
+twice more before morning. The checks had run before the re-deploy, and nothing re-ran them after it. The
+pipeline's stem map is append-only by design, so its next run would always have restored the old name.
+
+The converter then explained the duplicate in its hand-off. It called the short file "the earlier one",
+because its creation time was older, and said the long name "matches the PDF". Both were wrong: a rename
+keeps a file's creation time, and the PDF in both folders had the short name. Following its advice would
+have deleted the correct file and made the audit's crash permanent (F115).
+
+**A file another tool generates is fixed at that tool, or it is not fixed.** Change the name where it is
+produced, add a guard there that refuses the bad state, and re-run the destination's checks after the
+tool has run. A creation time is evidence of a file's origin only if nothing renamed or copied it.
+
+## 2026-11-03 - a note saying text is absent rested on one wording
+
+The reading guide written into the thesis corpus on 2026-11-01 said a paper's "over an order of
+magnitude" was not in its prose. The paper prints "more than an order in magnitude". The check behind the
+note had searched for "order of magnitude", once. `traps.md` T17 already forbids reporting an absence
+from a single negative, and the same session applied that rule to every correction it made. It did not
+apply it to its own notes, because a note did not look like a claim.
+
+It was found only because another agent's changelog prompted a re-check of everything built from the
+converted text. **A sentence saying something is absent is a claim, and gets the same test as one:
+several wordings, two independent extractions, before it is written.**

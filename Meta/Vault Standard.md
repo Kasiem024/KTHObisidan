@@ -179,6 +179,33 @@ KTH/<Year Season>/<CODE Course Name>/
   `.md` suffix, as HI1031's and HI1032's are) and conversion tooling docs. Nothing under `Filer/` is an authored note:
   the whole folder is out of scope for the audit **and excluded from Obsidian's tag
   index**, per §6.
+- `Filer/Eget arbete/` is for **the author's own non-note files** — a filled-in form, a submitted
+  document, anything he wrote that is not a note and therefore cannot live in the four category
+  folders. It exists because the rule below (`Filer/Canvas/` is third-party only) left his own
+  documents with nowhere to go: the obvious alternative, a bare `Filer/` path, is **not** covered by
+  `.gitignore` and would publish them. So `**/Filer/Eget arbete/` is gitignored too, and the reason is
+  written next to the rule in `.gitignore`. HT100X has one, holding the approved thesis proposal and
+  its Markdown conversion; the proposal carries two personnummer, which is what makes the ignore rule
+  load-bearing rather than tidy. **A `.md` here is a conversion or a summary, never a study note** —
+  study notes belong in `Anteckningar/` or `Begrepp/`.
+- **A folder under `Filer/` may carry a `_AI-GUIDE.md`.** It is a map written for an AI reader that
+  has been pointed at that folder: what the subfolders are, which file answers which question, and
+  what is stale or unreadable. It is the one authored file allowed under `Filer/`, and it is exempt
+  from §4's "do not edit" rule for the same reason the rule exists — the rule protects third-party
+  *content*, and a guide is navigation, not content. Where two levels both have one, **each declares
+  what it owns** so they cannot contradict each other: HT100X's `Filer/_AI-GUIDE.md` owns which
+  folder, the thesis scope and the publication risk, while `Filer/Canvas/_AI-GUIDE.md` owns which
+  document inside `Canvas/`, the course dates and that material's traps. The parent restates none of
+  the child's facts; it points. See F111 and F112.
+
+  **Neither of those two rules is checked, and that is a known gap.** `Vault-Audit.ps1`'s `InScope`
+  drops every path containing `Filer`, so the audit cannot see a guide that has gone stale, a study
+  note filed in `Filer/Eget arbete/`, or a `_AI-GUIDE.md` that contradicts its sibling. The thing that
+  actually protects the sensitive half is **`.gitignore`**: if `**/Filer/Eget arbete/` is ever removed
+  from it, two personnummer become publishable on the next `git add .`. Treat that line as
+  load-bearing. By this document's own standard — *a rule without a check will drift* — these two
+  conventions depend on review rather than enforcement, the same way the work-identifier rule in
+  `.kiro/steering/documentation-standard.md` does.
 - `Filer/Canvas/` is for **third-party course material downloaded from Canvas** — KTH
   templates, grading criteria, detailed plans, seminar slides, other students' example
   theses. It is **gitignored**, because the repository and the site are public, and it is
@@ -475,3 +502,11 @@ A second deletion held. If one keeps coming back, delete it from drive.google.co
 
 Git keeps the removed notes in history, so the deletion is recoverable; name the commit in the backlog
 entry so the recovery point is findable.
+
+**Files directly inside a `Filer/` folder are covered by no subfolder rule.** Added 2026-10-31. The
+exclusions above all name a subfolder - `Canvas/`, `Webbsidor/`, `Eget arbete/`, `Källor/` - so a file
+at `Filer/`'s own root falls through every one of them. `Filer/_AI-GUIDE.md` is therefore named
+explicitly in `.gitignore`. It is still an **authored and maintained** file under the rule above; it
+is excluded because it is a local navigation aid carrying material drawn from the thesis proposal, not
+because it is third-party. Before adding any other file directly under `Filer/`, add a rule for it in
+the same change and prove it with `git check-ignore -v`.

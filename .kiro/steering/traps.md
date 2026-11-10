@@ -509,7 +509,7 @@ empty or short console result as a negative until the same question has been ans
 
 **Not here, because each one throws rather than misleads — they are in `environment.md`:** the
 `geometric repack` error from git on Google Drive, `npm` needing `cmd /c`, long inline commands refused
-with `Access is denied. (os error 5)`, and three PowerShell 5.1 parsing details (case-insensitive
+with `Access is denied. (os error 5)`, paths of 260 characters or more, and three PowerShell 5.1 parsing details (case-insensitive
 variable names, a built-in alias beating a function you define, and `if` not being an expression).
 Stdout truncating on Swedish characters used to be listed here; it does not throw, and it is **T27**.
 

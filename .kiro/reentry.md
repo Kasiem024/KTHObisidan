@@ -3,27 +3,111 @@
 **This is the only file you need to be pointed at.** It is rewritten immediately before `/compact`.
 Read it fully before doing anything.
 
-It is deliberately short. Everything under `.kiro/steering/` is `inclusion: auto` and is already in
-your context — the hard rules, the environment traps, the script library, the output style. **Do not
-re-read them looking for basics.** This file carries only what is task-specific plus the handful of
-things that have actually bitten.
+It is deliberately short, and carries only what is task-specific plus the things that have actually
+bitten. **Where the session runs decides what is already in your context.** Started in this vault,
+everything under `.kiro/steering/` is `inclusion: auto` and loaded. Started in
+`C:\Users\ekasalm\labtools` — where all HT100X thesis work now happens — **none of it is loaded**:
+read `current-state.md`, and `traps.md` and `environment.md` before writing a script, by absolute path.
 
-Last updated **2026-10-26, 09:35**, after F110. Live courses: HI1031, HI1032 and CM1000 (period 2,
-starts 2026-10-26; KS1 10 Nov on chapters 1–3, KS2 30 Nov on chapters 4, 7, 8, exam 5 Jan).
+Last updated **2026-11-03**, after F113 to F115. Live courses: HI1031, HI1032 and CM1000
+(period 2 from 2026-10-26; KS1 10 Nov on chapters 1–3, KS2 30 Nov on chapters 4, 7, 8, exam 5 Jan),
+and HT100X Examensarbete, the thesis: week 2 of 10 on 2026-11-02, the last week of its pre-study.
 
 ---
 
 ## FIRST TASK AFTER RE-ENTRY: nothing is assigned — ask him what is next
 
-**F110 is done:** `Anteckningar/CM1000 Tentaanalys - AI-kontext.md` (all 83 old exam files, 388
-problem rows, per-area types with counts, the examiner's methods, model solutions, HT2026 rules from
-the KursPM) and six decks `CM1000 Begrepp - Kap 01/02/03/04/07/08` (164 cards, `nosr` on, his
-decision). Two things are his: (1) ask the examiner whether the formelsamling ("för KS2") is handed
-out at KS1 — the cards assume it is; (2) remove `nosr` when he wants the decks in review. His card
-decisions for CM1000 are in `current-state.md`. Work files (briefs, checker, extraction) are in
-`%TEMP%\cm1000-tentaanalys\`; the plan is `.kiro/reports/cm1000-tentaanalys-plan-2026-10-25.md`.
+The `Källor/` follow-up of 2026-11-03 is closed (F115). The thesis's bottleneck is reading the core set
+and running the database searches, his and Simon's work; `exjobb/PROJECT-CONTEXT.md` has the order.
 
-### Done recently (F106, F108, F109, F110 closed)
+The last sessions were all HT100X thesis work in `C:\Users\ekasalm\labtools\exjobb`. Before answering
+anything about it, read `exjobb/AGENTS.md`, then `exjobb/PROJECT-CONTEXT.md` — its "Open items / next
+steps" opens with a dated 2026-11-02 block — then `current-state.md` here, for the vault-side loose
+ends and the hand-offs to two other agents.
+
+### How he wants work done — standing instructions, repeated across sessions
+
+- **Plan first, then attack the plan with several adversarial subagents in parallel.** Implement, in
+  parallel where the parts share no files; attack each finished part, and the whole at the end.
+- **Before multi-step work, confirm you understood every instruction and ask your questions.** He
+  answers numbered questions with numbered answers.
+- **Correct him when he is wrong.** AI use in the thesis is approved for both students; never refuse or
+  caveat over it.
+- **Other agents work in parallel.** `exjobb/thesis/` is theirs: do not write there unless he says so.
+  Check modification times and `.bak` files before writing anywhere shared.
+- **Never commit or push unless asked.** He writes Swedish or English; answer in his message's language.
+
+### Facts that will cost you if you miss them
+
+- **`exjobb/` is gitignored with a bare `*`**, so the glob and grep tools return nothing inside it. Read
+  with absolute paths or from Python. Its `AGENTS.md` rules govern it: rule 7, every `.md` updated in
+  the same session as a change; rule 8, `TIMELINE.md` and `AI-USAGE.md` append-only — and every agent
+  session gets an `AI-USAGE.md` entry.
+- **The corpus has hard rules** (`exjobb/corpus/README.md` §4, §6, §7): `[VERIFIED]` only on a student's
+  word; a wrong claim is retracted into `## Retracted`, never deleted; a key an evidence line cites is
+  permanent; `log/` is never edited. After any corpus change, from `labtools`:
+  `python exjobb\corpus\validate.py` — 0 errors, 0 warnings.
+- **The core set is 17 sources**, defined only in `exjobb/corpus/STATE.md`, which also holds the
+  per-source reading guide. Full texts are in `exjobb/Källor/`; its `_AI-GUIDE.md` owns the counts.
+  `chandy1979` has no Markdown, by his decision; `fujimoto1987` is a 1987 microfiche scan, OCR prose.
+- **`Källor/AI-optimerad Markdown/` was rebuilt by the converter on 2026-11-01 and 2026-11-03.** Its
+  `_CHANGELOG-2026-11-02.md` says what changed in 19 documents. The 38 corpus lines it asks to re-check
+  need nothing, because no claim line was made from the Markdown (F115). **The converter's pipeline,
+  `C:\dev\pdf2md`, writes both `Källor/` folders:** a name fixed only there comes back on its next
+  deploy, so fix names at its source. Its deploys refuse a path over 259 characters.
+- **Before calling anything in a source absent or wrong, check it twice, independently, and read the
+  corpus line you mean to correct.** On 2026-11-01 four of the five corrections a full-text audit had
+  proposed failed exactly that re-check (`lessons-learned.md`).
+- **Run the forbidden-string scan over every committable vault file as the very last step.** A tracked
+  file written after the scan once carried Ericsson designations (F113's correction).
+- **A full path of 260 characters or more fails as "not found"** for a file that exists
+  (`environment.md`). pdf2md names Källor files after full titles.
+- **Console output stops at the first non-ASCII character** (`traps.md` T27). Write results to a UTF-8
+  file and read that.
+
+### Tools
+
+- Python: `C:\dev\pdf2md\.venv\Scripts\python.exe`. This work's scripts are
+  `C:\dev\pdf2md\out\HT100X_Canvas\_work\x01`…`x42`, each opening with a docstring saying what it
+  measures. Acceptance tests: `x09_verify.py` (16 gates) and `x23_verify.py` (15 gates) and `x41_followup_verify.py` (18 gates), with their
+  inputs in `_work\state\`.
+- `pdftotext` is not on this shell's PATH:
+  `C:\Users\ekasalm\AppData\Local\Microsoft\WinGet\Packages\oschwartz10612.Poppler_Microsoft.Winget.Source_8wekyb3d8bbwe\poppler-25.07.0\Library\bin\pdftotext.exe`.
+- Backups before every destructive step: `%USERPROFILE%\exjobb-backups\`.
+
+### Done most recently (F113 to F115)
+
+- **F113** — 2026-10-31: `exjobb/` made the authoritative thesis folder. Course material rebuilt from
+  this vault, the corpus moved to `exjobb/corpus/`, the NotebookLM lessons written into the two Drive
+  skills, KTH supervisor Nathaniel Taylor and the course dates recorded; `.gitignore` rules for
+  `Filer/Källor/` and `Filer/_AI-GUIDE.md`.
+- **F114** — 2026-10-31 to 2026-11-01: the core set read against its full texts. One fabricated claim
+  retracted, four audit corrections withdrawn as false, `fujimoto1987` added as the 17th source, a
+  reading guide in `STATE.md`, and `yeo2020` renamed so `Vault-Audit.ps1` ran — until a re-deploy from pdf2md restored the long name
+  (fixed at the pipeline in F115).
+- **F115** — 2026-11-03: the converter's session had ended, so its part was done here. `yeo2020` takes
+  the short name at `pdf2md`'s source and both trees hold one file; deploys refuse a path over 259
+  characters; the changelog's backwards §8 corrected; the reading guide's false `fujimoto1987` note
+  fixed; two F2 gap lines tested against 21 full texts, no counterexample.
+
+### Done before that (F111, F112)
+
+- **F111** — HT100X's `Filer/Canvas/` deduped, converted, restructured and renamed: 36 source
+  documents and 36 Markdown twins in eight numbered process-order folders, mirrored in
+  `AI-optimerad Markdown/`, 163 image links 0 broken, `Temp/` gone. Five real content losses found by
+  the completeness diff and repaired. `Filer/Canvas/_AI-GUIDE.md` is the map.
+- **F112** — the approved proposal (2026-09-23) placed in the new gitignored `Filer/Eget arbete/` with
+  a faithful Markdown twin and a rewritten English summary; the August draft deleted; **KTH supervisor
+  Nathaniel Taylor** recorded. marker was not used for it: it renders that Google Docs form as a table
+  with one word per cell, so the Markdown is built from the PDF text layer (pdf2md log §57).
+- **Two new conventions are in `Meta/Vault Standard.md` §4**: `Filer/Eget arbete/` for the author's own
+  non-note files, and `_AI-GUIDE.md` under `Filer/` as an authored, maintained file with declared
+  ownership per level. `conventions.md` §4 now carries both as named exceptions to "do not edit under
+  `Filer/`". Neither is checkable — the audit's scope drops `Filer/` — and the standard says so.
+- Verification scripts for both: `C:\dev\pdf2md\out\HT100X_Canvas\_work\s13_verify.py` (40 checks) and
+  `s18_verify_proposal.py` (22 checks). Both passed at hand-off.
+
+### Done before that (F106, F108, F109, F110 closed)
 
 - **F109** — the vault's CM1000 exam tree restructured by exam type: 83 `.md` + 83 `.pdf` moved into
   `KS1`…`KS4`, `Fx1`, `Fx2`, `Tentor`, `Komplettering` under `Filer/Canvas/…`, renamed `<term>
@@ -127,10 +211,10 @@ All are in `product.md` in full. Repeated here because each was discovered by ge
 **Read the state from git, not from here** — `git status` and `git log -1 --oneline`, then
 `git ls-remote origin refs/heads/main`. A commit id written in this file goes stale at the next commit
 (the second agent committed twice on 2026-10-25 while this file named the old one). Expect the working
-tree to hold this session's **doc and script edits (F106, F108, F109)** and **nothing under a CM1000
-`Filer/` path** — the 83+83 exam files the restructure moved are all gitignored. The two new
-`.kiro/reports/cm1000-*-plan-2026-10-25.md` show as untracked. The exam-file move itself is invisible
-to git by design.
+tree to hold the uncommitted work of F111 to F115, whose backlog entries list every file, and
+nothing under any `Filer/` path, which is gitignored. It also holds an unstaged deletion of
+`.kiro/skills/` and an untracked `_to-review/`, neither of them this work's (`current-state.md` items
+1 and 2).
 
 **He has not asked for a commit of these.** Do not commit unless he does. If he asks, check with
 `git rev-parse HEAD` against `git ls-remote origin refs/heads/main` first.

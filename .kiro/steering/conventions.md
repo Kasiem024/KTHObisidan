@@ -113,6 +113,22 @@ descriptions, which would have published `FROM "KTH/2025 Vår/..."` on 24 pages.
   copyrighted course literature (`Filer/Litteraturlista/`) and third-party Canvas downloads
   (`Filer/Canvas/`). 98 `.md` files live there, of 673 in the vault on 2026-09-06 — quote
   `Vault-Audit.ps1` for the current total rather than this sentence.
+
+  **Two exceptions, both added 2026-10-30, and the rule's scope is what decides them.** The rule
+  protects third-party *content*; it was never about the folder as a location. So:
+
+  1. **`_AI-GUIDE.md` in a `Filer/` folder is authored and maintained** — it is the map an AI reads
+     when pointed at that folder, and it goes stale faster than anything else there. Update it in the
+     same change as whatever you changed. `Meta/Vault Standard.md` §4 has the ownership rule for when
+     two levels both have one.
+  2. **`Filer/Eget arbete/` is the author's own work**, not third-party, and may be organised,
+     renamed and converted like any other material. It is gitignored for the same reason
+     `Filer/Canvas/` is, plus one of its own: HT100X's proposal carries two personnummer.
+
+  Everything else under `Filer/` stays read-only. **Reorganising is not editing:** F111 moved,
+  renamed and deduplicated 60-odd Canvas files without changing one byte of any document, and proved
+  it by re-hashing every kept file against a pre-change manifest. Do that — never edit the documents
+  themselves.
 - `KTH/2026 Höst/HI1031 .../Filer/Litteraturlista/` — conversion tooling docs
   (`CONVERSION_*.md`, `FIX_PLAN.md`, `VAULT_CHANGES_CONTEXT.md`, `*.opt.md`). The author
   deletes these personally. Tracked as F10.

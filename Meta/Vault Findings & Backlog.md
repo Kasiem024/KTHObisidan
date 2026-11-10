@@ -1,7 +1,7 @@
 ---
 tags:
   - meta
-description: "Ändringslogg och avvikelsespårning för vaultet (F1–F110): vad som var fel, vad som gjordes och hur det verifierades."
+description: "Ändringslogg och avvikelsespårning för vaultet (F1–F115): vad som var fel, vad som gjordes och hur det verifierades."
 ---
 # 🧾 Vault Findings & Backlog
 
@@ -6173,3 +6173,484 @@ one card made precise; the Talteori deck's Delbarhetsbevis section moved first. 
 after checking:** 8, among them three claimed misquotes the file did not contain. Rows, course
 rules and formelsamling claims: no errors; decks 01, 02, 07 clean, 08 only rejected findings. The default subagent model was unavailable
 for part of the run; the audit used claude-sonnet-4.5.
+
+## F111. HT100X Canvas deduped, converted, restructured and mapped for an AI reader
+
+**Asked (2026-10-30):** the author had dumped 24 freshly downloaded Canvas files into
+`KTH/2026 Höst/HT100X Examensarbete/Filer/Canvas/Temp/`. Remove the duplicates, convert everything new
+to Markdown with pdf2md, build an optimal folder structure for the whole `Filer/Canvas/` folder,
+rename every file — `.pdf` and `.md` matching — to something *far* more descriptive than the
+documents' own titles, and write a readme that lets any AI find information about the course.
+Optimise throughout for an AI reader. Plan first, attack it adversarially, then implement and review.
+
+Plan, with every measurement and both review rounds:
+`.kiro/reports/ht100x-canvas-plan-2026-10-30.md`. Scripts and evidence:
+`C:\dev\pdf2md\out\HT100X_Canvas\_work\` (`s01`–`s13`).
+
+### The dedupe, decided by measurement rather than by filename
+
+All 24 Temp files were md5'd and, where the hash differed, compared on their PDF text layer
+(word-sequence ratio, word-3-gram Jaccard, line-level diff). The partition: **14** byte-identical to a
+file already in a category folder, **1** a duplicate of the other Temp copy of a new file, and **9**
+genuinely new or changed. 15 files deleted from Temp, `Temp/` removed.
+
+Three were newer versions of documents the vault already held, so the Temp copy won and the old one
+went: `Under kursens gång` (ratio 0.891 — seminar 1 renamed, organisers added, two new example
+reports), `Obligatoriska seminarier` (0.660 — a whole new *Förberedelser inför 3/11* section), and the
+KTH library deck. The library pair is the one case where "newer wins" and "better quality wins" could
+have disagreed, so both rules were applied and both chose the 2026 file: its 19 slides are textually
+identical to the 2025 deck except the date on page 13, but the 2025 export rasterises the KTH logo on
+all 18 content pages plus a 2500×1406 decorative artwork, where the 2026 export draws them as vectors
+and carries **three** rasters, all real content. Page 6 of each was rendered and read to confirm they
+look identical.
+
+**One pair looked like a duplicate and was not.** `Presentation om examensarbetet.pdf` (2026-10-20)
+scores 0.840 against `Presentation om examensarbetet 2026-08-25.pdf`, so "Temp wins" would have
+deleted the August deck — which is the **only** document covering the author's own programme
+(`Särskild behörighet HT100X/HT101X … 150 hp`, the 142,5 hp dispensation, and the whole *Examensarbetet
+och Teknik och Ekonomi* section). The October deck is for HI111X/HE111X students starting VT2027. Both
+kept, with the audience and date in each name.
+
+### Structure and names
+
+Eight numbered folders in **process order**, mirrored in both trees, one level deep:
+`01 Kursinfo och regler` · `02 Förslag på examensarbete` · `03 Seminarier och tidsplan` ·
+`04 Rapportskrivning och mallar` · `05 Källor och referenshantering` · `06 Exempelrapporter` ·
+`07 Opposition och redovisning` · `08 Publicering och tryck`. Depth stayed at one level on purpose:
+all 115 existing image links were already `../assets/…`, so a same-depth move needed **no** link
+rewriting — the failure that cost 74 rewrites in the pdf2md repo's §50.
+
+Every file renamed to `<typ> - <vad det innehåller> (<disambiguator>, <datum>)`, language following the
+document's content, capped at 100 characters, `.pdf`/`.docx`/`.md` sharing a base name exactly.
+`förslag3.pdf` → `Exempelförslag - trendbrytningsanalys av testdata hos Ericsson (HI110X, 2018).pdf`;
+`Ex_paper.pdf` → `Exempelartikel 2011 - mätbaserad prestanda- och admissionskontroll i sensornät
+(IEEE).pdf`. Longest resulting path 209 characters against Windows' 260.
+
+**37 source documents, 37 Markdown files** — but not by the same arithmetic, which is where the plan
+was first wrong (see below): 35 distinct base names each have one twin, and the two surviving Gemini
+summaries are the remaining two files. `Rapportmall` and `Oppositionsprotokoll` exist as both `.pdf`
+and `.docx` and share one `.md`, whose frontmatter names both sources.
+
+### Conversion, and the content the extractor had lost
+
+Eight born-digital PDFs through marker (`--disable_ocr`, venv entry point per `CONVERSION_LOG.md` §54),
+8/8 in 3 min 43 s; the `.pptx` and two `.docx` through pandoc 3.13, since marker reads neither.
+Images triaged on evidence: md5 duplicates, blank pages (grayscale mean > 247, sd < 10) and page
+furniture (a dHash cluster on ≥ 40 % of pages at ≤ 400 px) — **51 kept of 112 extracted**, 163 assets
+total, every one referenced exactly once.
+
+A per-page completeness diff against the text layer found **five real losses**, all repaired from a
+1400 px render with an anchor that must match exactly once:
+
+- the KTHB seminar's slide-5 table *Sökverktyg / Källor man hittar* came out as three garbled rows
+  that had lost **Google, Bibliotekets söktjänst Primo and Google Scholar** — the whole point of the
+  slide. Transcribed as a 4-row table and labelled as transcribed;
+- three of the four printed bullets under *Fokusera särskilt på hur följande delar presenteras*
+  (Kontext, Mål och syfte, Frågeställning) and one of the two reports to read before 3/11;
+- the heading *Inför slutförandet av examensarbetet*;
+- the footnote *Seminarium 1 - 4 är obligatoriska och på plats*.
+
+Every remaining residual is classified by rule and **0 are unexplained**. The three pandoc
+conversions lose **0 words** against the word multiset extracted from the OOXML.
+
+### The AI guide
+
+`Filer/Canvas/_AI-GUIDE.md` (Swedish, ~250 lines): how the two trees pair, the course in ten rows, a
+year-qualified deadline table, a **question → file** table keyed on what gets asked during a thesis,
+the six example reports with what each demonstrates, the generative-AI rules quoted from the source,
+six named traps in the folder, where the author's own thesis material lives, and a refresh procedure.
+The course `_index.md` gained a pointer to it, had its **three stale `Filer/Canvas/…` paths fixed**
+(wrong since August — they sit in code spans, which neither the audit nor the linter can see), and had
+its empty date column filled from the now-known dates.
+
+### Verified
+
+`_work\s13_verify.py`, 26 checks, all pass: `Temp/` gone; 37 sources / 35 distinct base names / 37
+`.md`; every source's twin present and in the same numbered folder; the only extra `.md` are the two
+summaries, both marked `document_type: sammanfattning`; **163 image links, 0 broken**, resolved from
+each file's own directory; 0 orphan assets; every kept source byte-identical to its pre-change md5, so
+renaming rewrote nothing; 26 deletions, exactly the planned set; every `.md` carries frontmatter whose
+`source_md5` matches a live source file; 0 unexplained completeness residuals; every path named in the
+guide and in `_index.md` resolves. Audit `RESULT: deviations found` — **19 of them from
+`_to-review/kiro-skills/**` and 5 from the known empty `SF1686` folder, none from HT100X**; linter
+clean on `_index.md`. Backup of all 200 pre-change files in
+`%USERPROFILE%\KTHObsidian-backups\ht100x-canvas-2026-10-30-201931\`, md5-verified file by file.
+
+### Three mistakes this work made, and what caught them
+
+1. **The plan asserted "15 Temp files byte-identical to a file already in the vault" and "31 existing
+   source documents". Measured: 14 and 30.** Caught by `s06_plan_check.py`, which re-derives every
+   count in the plan from `inventory.json` instead of reading the plan for plausibility. The
+   `31 + 9 − 3 = 37` arithmetic was right by accident; the real sum is `30 + 9 − 3 + 1`. The acceptance
+   criterion was rewritten as a **set comparison** because no total could carry it.
+2. **The restructure dry run scheduled one file for both deletion and a move** — Röststyrning's md5
+   was in the duplicate list although it is the new file, not a duplicate of anything kept. The
+   duplicate-destination guard could not see it because the conflict was between *operations*, not
+   destinations. A `moved_from & deleted` assertion was added; it is now the guard that would fail.
+3. **The first completeness measurement reported 713 residuals on a 66-page report and 125 on a
+   26-slide deck.** Almost all were the measurement's own fault: the normaliser did not strip bullet
+   glyphs, the comparison was line-by-line so re-wrapping read as loss, and justified prose breaks
+   words with hyphens. Fixed to a whitespace-folded blob with de-hyphenation, the counts fell to 213
+   and 7, and classification then left **5 real losses** that a count alone would never have separated
+   from the noise. Recorded in `.kiro/lessons-learned.md`.
+
+### Left for the author to decide
+
+- **`Förslag på examensarbete - eget utkast …docx` is his own work in a folder the standard reserves
+  for other people's files** (`Vault Standard.md` §4). It stayed, because every other `Filer/`
+  subfolder is outside `.gitignore`'s `**/Filer/Canvas/` and the file contains a personnummer. Options:
+  leave it, move it to the raw tree beside the current 2026-09-23 proposal, or gitignore a new
+  `Filer/Eget arbete/`. Not deleted either way.
+- **Three superseded documents were deleted rather than archived** (recoverable from the backup and
+  Drive's trash). An `_Arkiv/` subfolder is one folder and two guide lines if he wants the snapshots.
+- **`Filer/Källor/` is untracked and not gitignored** — six of his own thesis sources would be
+  committed by the next `git add .`. Reported, not fixed: it is outside this task.
+
+## F112. The approved thesis proposal replaces the August draft, in a gitignored folder of the author's own work
+
+**Asked (2026-10-30, hours after F111):** the author put the **approved** version of the proposal in
+`Filer/`, and asked that every mention of the old proposal be removed, the PDF converted to Markdown,
+and all references repointed at the new one.
+
+### What the file turned out to be
+
+`Förslag på Examensarbete HT100X - Kasiem, Simon.docx.pdf`, 3 pages, md5 `EE04826A89…`, a Google Docs
+render. Compared word for word against the `.docx` of 2026-09-23 already in the raw tree: **0
+paragraphs and 0 words differing in either direction**, so the two are the same document in two
+formats. The form's own boxes for approval date and assigned KTH supervisor are blank — the author
+confirmed the approval was given outside the form. The KTH supervisor is **Nathaniel Taylor**, which was
+missing from every document until now and is recorded in `_index.md`, the AI guide and the proposal's
+frontmatter.
+
+### The hazard that decided where it goes
+
+`git check-ignore` was run before anything was moved: only `**/Filer/Canvas/` is ignored, so the file
+as dropped in `Filer/` **was not** — and it carries **two personnummer** plus a full project
+description written for Ericsson, into a repository whose built site is public. This is the same shape
+as the `Filer/Källor/` finding F111 left open.
+
+So `Filer/Eget arbete/` was created and `**/Filer/Eget arbete/` added to `.gitignore` with the reason
+written next to the rule. It also resolves **F111's first open decision**: the standard
+(`Vault Standard.md` §4) reserves `Filer/Canvas/` for third-party material, and the author's own work
+now has a home that is neither Canvas nor tracked.
+
+### Done
+
+- `Filer/Eget arbete/` (gitignored, 3 files): the approved proposal as PDF under the descriptive name
+  **`Förslag på examensarbete - godkänd version (2026-09-23).pdf`**, its Markdown twin, and
+  **`Thesis proposal - approved scope and research questions (2026-09-23).md`**.
+- **The summary was rewritten, not merely moved.** The old `EX_Jobb_Sammanfattning.md` described a
+  *different project*: building a simulation engine from scratch and ingesting electricity spot prices
+  and weather data. The approved proposal extends **Ericsson's existing** physics-based simulator, and
+  external data flows are **explicitly out of scope**. A summary that promised the opposite was the
+  most misleading document in the course folder. The new one carries the three tracks, the evaluation
+  table, what is out of scope, the stated priority if time runs short, and the week plan.
+- **Deleted:** the superseded August draft `Förslag på examensarbete - eget utkast Kasiem och Simon
+  (2026-08-26).docx` and its `.md`. `02 Förslag på examensarbete/` now holds exactly what its name
+  implies — the blank KTH form and three example proposals.
+- **Not deleted, on the author's instruction:** the editable `.docx` in the raw tree. It was deleted as
+  a duplicate of the PDF, the author restored it from Drive's trash mid-task and said to keep it, so
+  the AI guide now describes it as the editable original and records that its content is identical to
+  the PDF. The raw tree is plain Drive storage, not a git repository, so it carries no publication risk.
+- References repointed in `_AI-GUIDE.md` (counts 37→36, the supervisor rows, the question table, trap 1
+  rewritten, §7 rewritten around the approved scope and what is out of scope) and in `_index.md`
+  (supervisors, the proposal row marked approved, a pointer to `Filer/Eget arbete/` and its reason).
+
+### The conversion needed a different tool, and that is the finding
+
+**marker produced 25 974 characters of unreadable grid.** The proposal is a Google Docs *form* whose
+layout is a table, and marker rendered it with **one word per cell** — `| Kasiem | Saeed | |
+Al-Mshabbak | …`. The PDF's own text layer is linear and correct at 9 611 characters, so the
+deliverable was built from the text layer instead, with structure taken from the form's own labels
+(matched by joining up to three consecutive lines, because the form wraps labels) and prose reflowed.
+
+Verified **both directions**, which is the check that makes a hand-built renderer trustworthy: every
+one of the 132 text-layer lines is present in the output, and the **word multiset is identical** — no
+word added, none lost, with the four words of the table header I introduce declared explicitly rather
+than tolerated. 13 headings, 9 7xx characters.
+
+**A naming bug of my own, caught by the read-back.** The generator built filenames from
+single-character shorthands and used `å` where `ä` belonged, so both files and two frontmatter fields
+said *godkånd*. It was invisible in the script and obvious the moment the folder was listed. Both files
+renamed, frontmatter corrected, and the generator rewritten to use literal Swedish text — the same
+shorthand had also silently broken three heading matches (`Målsåttning`), which is why three sections
+came out as inline prose on the first pass.
+
+### Verified
+
+`_work\s18_verify_proposal.py`, 22 checks, all pass: the folder holds exactly the three expected files
+and **is** matched by `.gitignore`; the `.md`'s `source_md5` equals the PDF's actual md5; all 132
+text-layer lines present and no word lost; the supervisor and the personal-data flag recorded; the
+August draft and its `.md` gone from Canvas; **no live document presents the deleted draft or the old
+summary as current** (a mention that explicitly says "superseded" is not counted — the first version of
+that check flagged the guide's own warning, and a too-generic Swedish phrase matched two unrelated
+CM1000 exam files); and the new summary states the approved scope while no longer claiming the
+superseded one. `_work\s13_verify.py` re-run with updated expectations: **36 sources, 34 distinct base
+names, 36 `.md`, 163 image links, 0 broken** — all 26 checks pass.
+
+### Same day, after a question: a second guide, and the course index rewritten
+
+The author asked whether an AI pointed at `Filer/` would find its way. Measured rather than guessed:
+at that level it sees **three folders and no files** — the map was one level down inside `Canvas/`, so
+orientation depended on which folder the model happened to open first. Three further gaps: `Källor/`
+holds five research PDFs with no Markdown and no index, so a text-only model sees filenames only (one
+of them `!05 chen2026 GridPACK_…`, a sort prefix that reads as noise); the empty `Filer/Litteraturlista/`
+implied course literature that does not exist; and `_index.md` — outside `Filer/` — never mentioned what
+the thesis actually is.
+
+**His decisions:** leave `Källor/` for now, delete `Litteraturlista/` (done by him), keep the course
+root to `_index.md` alone, add a guide in `Filer/`, and my call on whether the Canvas one survives.
+
+**Done.** `Filer/_AI-GUIDE.md` is new: the course in five lines, the thesis scope and what is out of
+scope, a table of the three subfolders, a question-to-folder router, and the five things a reader
+cannot see — chief among them that `Källor/` is not searchable as text. **Both guides kept**, because
+folding ~250 lines of Canvas-specific detail into the parent would bury it, and a model pointed
+straight at `Canvas/` still needs a map there. The drift risk is handled by **declaring ownership in
+both files**: the `Filer/` guide owns *which folder*, the thesis scope and the publication risk; the
+Canvas guide owns *which document inside `Canvas/`*, the course dates and the material's traps. The
+parent points down, the child points up, and the parent restates none of the child's facts.
+
+`_index.md` gained a `## 🎯 Examensarbetet` section (the thing it had never said), the missing course
+facts — 15 hp, P/F, report in English, presentation 2027-02-01, the 142,5 hp dispensation — and a
+`## 📋 Var saker ligger` table that routes to the `Filer/` guide and states that `Anteckningar/`,
+`Begrepp/` and `Föreläsningar/` are empty, so a reader does not conclude the five Dataview queries are
+broken. The queries are kept: every course `_index.md` carries the same five, and uniformity is the
+point.
+
+**Verified:** `s13_verify.py` extended to 40 checks, all pass — the `Filer/` guide exists, routes to
+both the Canvas guide and the course index, declares the ownership split, states the publication risk,
+does **not** copy the Canvas guide's document table, and every path it names resolves from `Filer/`;
+the Canvas guide points back up; the course root holds only `_index.md` and the four category folders;
+`Litteraturlista/` is gone. Linter 0 errors on `_index.md`. Audit deviations unchanged and none from
+HT100X.
+
+**Left open, and it is the biggest remaining gap for the work itself:** the five sources in `Källor/`
+are invisible to a text-only reader, and the literature study runs in weeks 1–2. Converting them would
+make the pre-study searchable. The author's call; recorded here so the next session does not re-discover
+it. Note also that Drive has re-created a deleted folder once before (**environment.md**), so
+`Litteraturlista/` is worth re-checking before anyone trusts it gone.
+
+### Making this session's findings durable, and the one gap that stays open
+
+Asked at the end of the session to fold the work into every doc that should know and to make anything
+learnt durable. Four of the five homes named in `documentation-standard.md` took something, and the
+fifth — a script — correctly took nothing.
+
+**`Meta/Vault Standard.md` §4 — two new conventions, because this work created them and nothing
+declared them.**
+
+- **`Filer/Eget arbete/`** is now a declared folder: the author's own non-note files, gitignored. It
+  exists because the standard's own sentence *"anything you wrote belongs in the four category
+  folders"* left a filled-in `.docx` with nowhere legal to go — the four folders are for notes, and a
+  bare `Filer/` path is outside `.gitignore` and would publish it.
+- **`_AI-GUIDE.md` under `Filer/` is authored and maintained**, and where two levels both carry one,
+  **each declares what it owns** so they cannot contradict each other. That is the mechanism that
+  makes two guides safer than one big one, and it is now a rule rather than a decision I happened to
+  make.
+
+**`.kiro/steering/conventions.md` §4 said *"do not edit anything under a `Filer/` folder"* — and this
+session edited `Filer/` extensively.** That is the fourth lessons-learned category: a doc that was
+true when written and silently stopped being true. The rule's *reason* was always third-party
+**content**, never the folder as a location, so §4 now carries two named exceptions — the guides and
+`Eget arbete/` — plus the distinction the restructure actually relied on: **reorganising is not
+editing.** F111 moved, renamed and deduplicated 60-odd Canvas files while changing zero bytes of any
+document, and proved it by re-hashing every kept file against a pre-change manifest.
+
+**`llms.txt`** — the AI entry point now names `Filer/Eget arbete/` and says that the one file under
+`Filer/` worth reading first is `_AI-GUIDE.md` where it exists.
+
+**`.kiro/lessons-learned.md`** — four entries from this session. Three were written earlier (the
+completeness measurement that reported 713 losses in a file that had lost four things; the mover guard
+that checked destinations and so could not see a file scheduled for both delete and move; the subagent
+timeout being about prompt length rather than stage count). The fourth is the sharpest:
+**a rule applied outside its scope caused the exact failure the rule prevents** — T1's pure-ASCII rule
+is about how PowerShell 5.1 loads a `.ps1`, I carried it into a Python generator, built Swedish
+strings from `chr()` shorthands, and produced `godkånd` in two filenames and `Målsåttning` in a heading
+matcher that then silently failed on three sections. Every content check passed, because a filename is
+not content.
+
+**The pdf2md repo got what belongs to it**, per the documentation standard's rule that an artifact for
+a tool outside this vault is documented in its own folder: `docs/CONVERSION_LOG.md` **§57** (the run,
+the image-triage thresholds, the five real content losses and their repairs) and three new lessons in
+`docs/RUNBOOK_BATCH_DOCS.md` — **21** a form-layout PDF is a text-layer job, not a marker job;
+**22** a completeness diff is finished only when every residual carries a reason; **23** page furniture
+can be identified from a dHash cluster on ≥40 % of a document's pages without any reference image.
+
+**No script was promoted.** The 18 scripts in `C:\dev\pdf2md\out\HT100X_Canvas\_work\` are one-offs
+plus the refresh mechanism for one course folder, and `scripts.md` rule 6 says a script earns the
+library only once it has been useful twice. The refresh procedure they implement is documented where
+it will be looked for — `Filer/Canvas/_AI-GUIDE.md` §8.
+
+**No row in `.kiro/sessions.md`.** Everything from this session is in one of the durable homes; the
+only thing that exists solely in the transcript is the reviewers' verbatim text, and their findings
+are applied and recorded in the plan's §9 and §10. An empty ledger is the healthy state, and the file
+says the better move is to distil rather than defer.
+
+**The gap, stated rather than skipped.** Neither new convention can be checked: `Vault-Audit.ps1`'s
+`InScope` drops every path containing `Filer`, so nothing mechanical can see a stale guide, a study
+note misfiled in `Eget arbete/`, or two guides that have drifted apart. The standard now says so in
+the same breath as the rules. What *does* protect the sensitive half is one line in `.gitignore`, and
+it is marked load-bearing: remove `**/Filer/Eget arbete/` and two personnummer become publishable on
+the next `git add .`. An audit check for the presence of that line is possible and would cost a change
+to `Vault-Audit.ps1` plus an assertion in `Test-VaultAudit.ps1`; it is not done, and it is the obvious
+follow-up.
+
+**Verified after the doc pass:** `Test-VaultAudit.ps1` **49/49 assertions pass**, so the standard's new
+text did not break the audit's own self-test; `Vault-Audit.ps1` reports the same six pre-existing
+deviation classes and none from HT100X; `Test-DocHygiene.ps1` `RESULT: clean`; linter 0 errors across
+the five changed tracked files; `s13_verify.py` 40 checks and `s18_verify_proposal.py` 22 checks all
+pass.
+
+## F113. The thesis work moved out of the vault, and the vault's own exposure gap was closed
+
+**Date:** 2026-10-31. **Status:** closed.
+
+**What changed.** On the author's instruction, `C:\Users\ekasalm\labtools\exjobb` became the
+authoritative home for the HT100X thesis and this vault became secondary. Five tasks were carried
+out in that folder; the plan, its two adversarial review rounds and the 16-gate acceptance test are
+in `.kiro/reports/exjobb-restructure-plan-2026-10-31.md`, and the scripts are
+`C:\dev\pdf2md\out\HT100X_Canvas\_work\x01`-`x12`.
+
+**Two changes in this vault**, both to `.gitignore`, both closing a real exposure in a public
+repository:
+
+1. **`**/Filer/Källor/`** (line 23). The folder held five copyrighted papers - IEEE and Elsevier
+   PDFs named with the thesis corpus keys - and was covered by no rule. Verified with
+   `git check-ignore -v` on two of the five plus `desktop.ini`.
+2. **`**/Filer/_AI-GUIDE.md`**. Found while running a forbidden-string scan that this work's own
+   plan required. Every other `Filer/` rule covers a *subfolder*, so a file at `Filer/`'s own root
+   was covered by nothing - and that file, created the previous day in F111, carries four Ericsson
+   equipment designations taken from the approved proposal.
+
+**The exposure was potential, not actual.** A scan of all **651 tracked** `.md` and `.txt` files
+found **0** occurrences of any of eight internal designations. The hazard was that the file was
+untracked rather than ignored, so a single `git add` would have committed it.
+
+**Correction, 2026-11-01.** That scan stopped being true within the same session. After it ran, the session hand-wrote `.kiro/steering/current-state.md` — tracked — naming all four designations in a paragraph asking whether they were sensitive. The closing scan covered only the files its own script edited, so nothing checked that file. Found the next day by a scan over every tracked file; `git log --all -S` finds no commit that ever contained them, so it never left this machine; the paragraph now describes them without naming them. Lesson in `.kiro/lessons-learned.md`, 2026-11-01.
+
+**Three vault files gained a pointer** saying `exjobb/` is authoritative: the HT100X `_index.md` and
+both `_AI-GUIDE.md` files. **Nothing was deleted** - the vault is the published, synced copy, another
+agent was working in it, and a pointer is reversible where a deletion is not.
+
+**Verified.** `x09_verify.py` 16 of 16 gates, including: every one of the 423 pre-change files
+accounted for as present, moved or intentionally deleted; all 36 course documents byte-identical to
+their vault sources; 0 broken asset links with each link asserted to resolve *under* the destination
+`assets/`, because the vault sits on the same drive and a stale link would otherwise resolve by
+accident. `Test-DocHygiene.ps1` clean, `markdownlint-cli2` 0 errors on 1 file.
+
+**One finding against the vault, not caused by this work.** `Vault-Audit.ps1` reports **24
+deviations** where it was clean: 19 come from `_to-review/kiro-skills/`, where someone moved
+`.kiro/skills/` - leaving the deletion unstaged and the new folder untracked. Outside `.kiro/` those
+19 files are in the audit's scope and lack vault frontmatter. The remaining 5 are the known empty
+`SF1686` folder. Neither is this work's, and the skills move is uncommitted in both directions.
+
+## F114. The core set read against its full texts: one fabricated claim retracted, four audit findings withdrawn, the vault audit unblocked
+
+**Date:** 2026-10-31 to 2026-11-01. **Status:** closed.
+
+**What happened.** The HT100X literature corpus lives in `exjobb/`, outside this repository (F113). Its
+core set had been chosen from NotebookLM chat answers before anyone read a source. When the full texts
+arrived on 2026-10-31, an audit — six parallel track agents, each with its own reviewer, plus a
+cross-cutting check — read them against the corpus's claim lines
+(`.kiro/reports/core-set-audit-plan-2026-10-31.md`, `core-set-audit-findings-2026-10-31.md`). It found
+one claim line quoting a sentence that is not in its paper, with invented percentages and a wrong page.
+It also proposed four further corrections and called one source missing.
+
+**On 2026-11-01 every finding was re-checked before anything changed**, with two independent text
+extractions per paper and against the corpus's own rules (`corpus-corrections-plan-2026-11-01.md`).
+**Four of the five corrections were false** and were withdrawn, and the "missing" source had been held
+since the corpus's first round; it became the 17th core source. Only the fabricated quote held, and
+that line was retracted under the corpus's own rule rather than deleted. Both reports carry dated
+corrections. Lessons: `.kiro/lessons-learned.md`, 2026-11-01.
+
+**Changes in this vault:**
+
+1. `KTH/2026 Höst/HT100X Examensarbete/Filer/Källor/` (gitignored): `yeo2020`'s PDF and Markdown
+   renamed, dropping the trailing `- NIST Technical Series Publications`. The Markdown's full path was **269**
+   characters, and `Vault-Audit.ps1` died on it with *"Could not find a part of the path"* before
+   printing a result; it is now 232. The mechanism is in `environment.md`. The folder's `_INDEX.md`
+   gained the `fujimoto1987` row and lost a line calling every source born-digital.
+2. The course `_index.md` and `Filer/_AI-GUIDE.md`: the Källor rows no longer say "five PDFs, no
+   Markdown", and point to `exjobb/Källor/` as the copy to read.
+3. `.kiro/`: the three reports above, `environment.md`'s section on long paths, `current-state.md`
+   and `reentry.md`.
+
+**Verified:** in `exjobb/`, `validate.py` reports 0 errors and 0 warnings, `x23_verify.py` 15 of 15
+and `x09_verify.py` 16 of 16. Here, `Vault-Audit.ps1` runs to its result again, with 24 deviations, all
+pre-existing: 19 from the untracked `_to-review/`, 5 the empty `SF1686` folder. `Test-DocHygiene.ps1`
+is clean, and the forbidden-string scan over every committable file, run last, found 0.
+
+**Correction, 2026-11-03.** The audit did not stay unblocked. At 22:31–22:39 on 2026-11-01, about
+twenty minutes after the rename, a re-deploy from pdf2md put the long-name `yeo2020` Markdown back into
+both `Källor/` copies, and did so again in the vault on 2026-11-03, so `Vault-Audit.ps1` crashed on it
+again and each folder held two `yeo2020` Markdown files with identical bodies. Re-run that night against
+the re-deployed files: `validate.py` 0 errors and 0 warnings, `x09_verify.py` 16 of 16, and the
+retraction's two-extraction check unchanged. It was settled later that day at the pipeline that writes
+those folders, where this entry's deviation figure is also corrected to 29: F115.
+
+## F115. Källor follow-up: `yeo2020` fixed at the pipeline that writes it, a reading-guide note corrected, two gap lines tested
+
+**Date:** 2026-11-03. **Status:** closed.
+
+**What happened.** F114's rename of `yeo2020`'s 269-character Markdown held for twenty minutes. The
+converter agent's pipeline in `C:\dev\pdf2md`, which names each file after its PDF's full title, still
+carried the long name in its stem map. It re-deployed that file beside the renamed one at 22:31–22:39 on
+2026-11-01 and rewrote it here twice more on 2026-11-03, so `Vault-Audit.ps1` crashed again. Its hand-off
+changelog then called the renamed file stale, on two facts that were backwards: the PDF in both folders
+had the short name, and the renamed file only looked older because a rename keeps the creation time. That
+session had ended, and the author asked for its part to be done here: *"the converter session is gone,
+whatever you want it to do you can do it instead."* The plan was attacked by three reviewer agents before
+anything changed (`.kiro/reports/kallor-followup-plan-2026-11-03.md`).
+
+**Done.**
+
+1. **At the source, in `pdf2md`:**
+   - its stem map, staged PDF, probe, staged and final Markdown, `_INDEX.md`, ledger and changelog
+     (§1, §3, §5, §8 and §10) now carry the short name;
+   - its deploy and sync scripts refuse any destination path over 259 characters, in the dry run too;
+   - its final check reports each destination's longest path.
+
+   Its `docs/CONVERSION_LOG.md` §62 has the detail.
+2. **In this vault**, gitignored: `Filer/Källor/AI-optimerad Markdown/` lost the long-name duplicate and
+   received the corrected `_INDEX.md` and changelog through the pipeline's own copy step. Nothing under
+   `Filer/` was edited by hand (`conventions.md` §4). `exjobb/Källor/` got the same.
+3. **In `exjobb/`:** the reading guide in `corpus/STATE.md` said `fujimoto1987`'s "over an order of
+   magnitude" was not in the paper. It is, in §4.9, as "more than an order in magnitude"; the check behind
+   the note had searched one wording (`traps.md` T17). The row now names §4.9 and quotes it.
+   - The 38 corpus lines the changelog asked to re-check need nothing.
+   - Every claim line came from NotebookLM rounds logged by 2026-10-29, which read the PDFs.
+   - `corpus/evidence/` has not changed since before the first Markdown existed, apart from one retraction
+     checked against the PDF.
+4. **Two gap lines tested.** One F2 line says no held source measures missed events against a time step;
+   another says none states a general accuracy criterion for a reduced model.
+   - Both were searched in 21 full texts, two extractions each.
+   - Each line had one agent trying to falsify it and one challenging that verdict.
+   - No counterexample was found. That establishes neither gap; the database searches remain the test.
+
+**Verified:**
+
+- **`x41_followup_verify.py`, 18 of 18.**
+  - No live file holds the long name.
+  - Every artefact keyed on the stem matches the PDF in both trees.
+  - A sandboxed run of the pipeline's own flatten step rebuilds all 21 deliverables and `_INDEX.md`
+    byte for byte.
+  - Both guards refuse an over-budget path and write nothing.
+- **The pipeline's own checks:**
+  - its sync copied nothing (350 files identical);
+  - its gate gives 21 PASS and 0 FAIL, and names `chandy1979` as having no text layer;
+  - its final check found 0 mismatches, with longest paths of 251 and 219.
+- **In `exjobb/`:** `validate.py` 0 errors and 0 warnings, `x09_verify.py` 16 of 16, `x23_verify.py` 15
+  of 15.
+- **Here:**
+  - `Vault-Audit.ps1` runs to its result again, with 29 deviations, all pre-existing: 24 from the
+    untracked `_to-review/` and 5 from the empty `SF1686` folder.
+  - F114 recorded 24, split 19 and 5. Neither the audit script nor `_to-review/` has changed since
+    October, so that figure was wrong.
+  - `Test-DocHygiene.ps1` is clean, and markdownlint is clean on the edited notes.
+  - The forbidden-string scan over every committable file, run last, found 0.
+
+One post-condition in the script that applied the change failed on one file. It looked for
+`source_file:`, while `fujimoto1987`'s Markdown says `source_pdf:`. `x23_verify.py`, which reads both,
+passed.
+
+Lessons: `.kiro/lessons-learned.md`, 2026-11-03.

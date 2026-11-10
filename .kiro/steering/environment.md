@@ -258,6 +258,31 @@ views only, so losing it costs browsing comfort, not correctness. Do not migrate
 Datacore is `0.1.29`, and core Bases is `"bases": false` in `core-plugins.json` and cannot express
 these queries. See F75.
 
+## A path of 260 characters or more fails as "not found"
+
+Windows' legacy limit on a full path is 260 characters, and nothing in this toolchain lifts it. Past
+it, a file that exists **fails as missing**. Measured 2026-11-02 on a 290-character test path:
+`os.listdir` listed the file, while `os.path.exists` returned `False` and `open()` raised
+`FileNotFoundError`; in PowerShell 5.1, `Test-Path` returned `False` and
+`[System.IO.File]::ReadAllBytes` threw *"Could not find a part of the path"*.
+
+**Produced, 2026-11-01:** `Vault-Audit.ps1` stopped before printing any result, on
+`Filer/Källor/AI-optimerad Markdown/!01 yeo2020 … - NIST Technical Series Publications.md`, 269
+characters from `G:\`. pdf2md's Källor pipeline names each file after its source's full title. The same
+file in `exjobb/Källor/`, under a shorter root, was 237 characters and read fine, so only the vault copy
+failed. Shortening the name in both copies (F114) held for twenty minutes,
+until that pipeline re-deployed the long one; it was fixed at the pipeline on 2026-11-03, and its deploys now
+refuse a path over 259 characters (F115).
+
+**What to do:** keep full paths under 260, measured from the drive letter, and budget for it whenever a
+tool names files from titles, and fix a name where it is generated, not only where it lands. From Python, a `\\?\` prefix on the absolute path reads an over-long
+file; that works here. **PowerShell 5.1 has no such escape:** with the prefix, `WriteAllText` still
+throws `PathTooLongException` and `New-Item` *"Illegal characters in path"*. Rename instead.
+
+This sits here rather than in `traps.md` because what was observed threw. Its quiet half — `exists` and
+`Test-Path` returning `False` — would let a check skip a file silently; if that ever produces a wrong
+result, it moves to `traps.md`.
+
 ## What is not checked
 
 Two exclusions are deliberate and both are easy to mistake for coverage.

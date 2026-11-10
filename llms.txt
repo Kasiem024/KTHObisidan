@@ -80,12 +80,18 @@ Two consequences, both of which have already been got wrong:
     - `Filer` — attachments only (PDF, PNG, Excalidraw). `Filer/Litteraturlista/`
       holds course literature (PDF plus a Markdown conversion of the book) and
       conversion tooling docs; `Filer/Canvas/` holds third-party
-      material downloaded from Canvas, including an `AI-optimerad Markdown/` subfolder.
-      **Not authored study notes — skip
+      material downloaded from Canvas, including an `AI-optimerad Markdown/` subfolder;
+      `Filer/Eget arbete/` holds the author's own non-note documents, such as a
+      submitted form. **Not authored study notes — skip
       these when reading for meaning.** Any `#hashtag` you see inside them is an
       artifact of the conversion (`#include` from a code listing, `#page-12-0` from an
       OCR anchor), never a vault tag; Obsidian is configured to keep the whole folder
       out of its tag index.
+      **The one file under `Filer/` worth reading first is `_AI-GUIDE.md`**, where it
+      exists: a map written for an AI pointed at that folder — which file answers which
+      question, what is a dated snapshot, and what cannot be read as text. HT100X has
+      one at `Filer/` and a second, more detailed one inside `Filer/Canvas/`; each
+      states what it owns so the two cannot contradict each other.
   - Every course folder also contains `_index.md` at its root: a generated,
     Dataview-driven overview of that course's notes. Best per-course entry point.
 - `Atlas/` — "Maps of Content" (MOCs): curated hub notes that link out to
