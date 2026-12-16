@@ -4,6 +4,31 @@
   "prompt": "file://./reviewer-prompt.md",
   "model": null,
   "welcomeMessage": "I ask whether this is the right thing to build, not whether it follows the rules. Give me the author's situation and goal, and the artifact. Do not give me the rulebook. I cannot run commands or write files. I end with a forced verdict.",
-  "tools": ["read", "grep", "glob"],
-  "allowedTools": ["read", "grep", "glob"]
+  "tools": [
+    "glob",
+    "grep",
+    "read"
+  ],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob"
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:9e3fe6dd6026606bea7d2c10bfdc7aef63672552fdcd62b31c407e725372eaaf",
+    "source": "sha256:0ea5375c4a622c34b6e74542bb96a25b31c5d83d4ae491078874f79dd4e7f63c"
+  }
 }

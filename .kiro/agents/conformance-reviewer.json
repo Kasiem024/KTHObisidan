@@ -4,8 +4,17 @@
   "prompt": "file://./reviewer-prompt.md",
   "model": null,
   "welcomeMessage": "I review against the rules. Give me the artifact, the standard it must meet, and what was decided on purpose. I can re-run the repo's own Test-* and Get-* scripts to check a figure you quoted, but I cannot write a file or invent a measurement. I end with a forced verdict.",
-  "tools": ["read", "grep", "glob", "shell"],
-  "allowedTools": ["read", "grep", "glob"],
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "shell"
+  ],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob"
+  ],
   "toolsSettings": {
     "shell": {
       "allowedCommands": [
@@ -35,23 +44,110 @@
       "denyByDefault": true
     }
   },
-  "hooks": {
-    "preToolUse": [
+  "hooks": [
+    {
+      "name": "preToolUse-0",
+      "trigger": "preToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-destructive.sh"
+      },
+      "timeout": 3
+    },
+    {
+      "name": "preToolUse-1",
+      "trigger": "preToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/protect-sr-data.sh"
+      },
+      "timeout": 3
+    },
+    {
+      "name": "preToolUse-2",
+      "trigger": "preToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-secrets.sh"
+      },
+      "timeout": 3
+    }
+  ],
+  "permissions": {
+    "rules": [
       {
-        "matcher": "shell",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-destructive.sh",
-        "timeout_ms": 3000
+        "capability": "shell",
+        "match": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Vault-Audit.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-VaultAudit.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-DeckHygiene.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-DocHygiene.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-ScriptHygiene.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-SRIntegrity.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-DeckPairCensus.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-NoteStructureCensus.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-TagInventory.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-ObsidianExcludes.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-ObsidianConfigAudit.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-SRIntegrity.ps1 -Compare*",
+          "cmd /c *markdownlint-cli2*",
+          "git status*",
+          "git log*",
+          "git diff*",
+          "git show*",
+          "git ls-files*",
+          "git ls-remote*",
+          "git cat-file*",
+          "git rev-parse*"
+        ],
+        "effect": "allow"
       },
       {
-        "matcher": "shell",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/protect-sr-data.sh",
-        "timeout_ms": 3000
+        "capability": "shell",
+        "match": [
+          "*"
+        ],
+        "exclude": [
+          "cmd /c *markdownlint-cli2*",
+          "git cat-file*",
+          "git diff*",
+          "git log*",
+          "git ls-files*",
+          "git ls-remote*",
+          "git rev-parse*",
+          "git show*",
+          "git status*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-DeckPairCensus.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-NoteStructureCensus.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-ObsidianConfigAudit.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-ObsidianExcludes.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-SRIntegrity.ps1 -Compare*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Get-TagInventory.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-DeckHygiene.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-DocHygiene.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-SRIntegrity.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-ScriptHygiene.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Test-VaultAudit.ps1*",
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Vault-Audit.ps1*"
+        ],
+        "effect": "deny"
       },
       {
-        "matcher": "shell",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-secrets.sh",
-        "timeout_ms": 3000
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
       }
     ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:e02bb648b6e76ee1a13210bf48cb8c2ce5baea9dded1ac663605378ae5d13c68",
+    "source": "sha256:8146e5d31c43798367e9b16651057628c14aac45513f60be3f79b4f0cfebdfd5"
   }
 }

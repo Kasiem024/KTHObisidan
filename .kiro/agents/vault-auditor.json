@@ -4,11 +4,25 @@
   "prompt": "file://./vault-auditor-prompt.md",
   "model": null,
   "welcomeMessage": "I inspect the vault against its standard and write a dated report to .kiro/reports/, returning a summary here. I cannot edit notes. Ask me to run the audit, check a specific convention, or dig into why something looks inconsistent.",
-  "tools": ["read", "grep", "glob", "shell", "write"],
-  "allowedTools": ["read", "grep", "glob", "shell", "write"],
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "shell",
+    "write"
+  ],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob",
+    "shell",
+    "write"
+  ],
   "toolsSettings": {
     "write": {
-      "allowedPaths": [".kiro/reports/*.md"]
+      "allowedPaths": [
+        ".kiro/reports/*.md"
+      ]
     },
     "shell": {
       "allowedCommands": [
@@ -21,35 +35,58 @@
       ]
     }
   },
-  "hooks": {
-    "preToolUse": [
-      {
-        "matcher": "write",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-write-outside-reports.sh",
-        "timeout_ms": 3000
+  "hooks": [
+    {
+      "name": "preToolUse-0",
+      "trigger": "preToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-write-outside-reports.sh"
       },
-      {
-        "matcher": "write",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-secrets.sh",
-        "timeout_ms": 3000
+      "timeout": 3
+    },
+    {
+      "name": "preToolUse-1",
+      "trigger": "preToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-secrets.sh"
       },
-      {
-        "matcher": "shell",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-destructive.sh",
-        "timeout_ms": 3000
+      "timeout": 3
+    },
+    {
+      "name": "preToolUse-2",
+      "trigger": "preToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-destructive.sh"
       },
-      {
-        "matcher": "shell",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/protect-sr-data.sh",
-        "timeout_ms": 3000
+      "timeout": 3
+    },
+    {
+      "name": "preToolUse-3",
+      "trigger": "preToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/protect-sr-data.sh"
       },
-      {
-        "matcher": "shell",
-        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-secrets.sh",
-        "timeout_ms": 3000
-      }
-    ]
-  },
+      "timeout": 3
+    },
+    {
+      "name": "preToolUse-4",
+      "trigger": "preToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "\"C:\\Program Files\\Git\\bin\\bash.exe\" .kiro/hooks/block-secrets.sh"
+      },
+      "timeout": 3
+    }
+  ],
   "resources": [
     "file://.kiro/steering/product.md",
     "file://.kiro/steering/conventions.md",
@@ -57,5 +94,48 @@
     "file://.kiro/steering/traps.md",
     "skill://.kiro/skills/vault-bulk-edit/SKILL.md",
     "file://Meta/Vault Standard.md"
-  ]
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "shell",
+        "match": [
+          "powershell -NoProfile -ExecutionPolicy Bypass -File *Vault-Audit.ps1*",
+          "git -C * status*",
+          "git -C * log*",
+          "git -C * diff*",
+          "git -C * ls-remote*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "match": [
+          ".kiro/reports/*.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_write",
+        "effect": "allow"
+      },
+      {
+        "capability": "shell",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:8b854c1fed9937f582044c5c56d3cb8fc8e78952d939ef50f871d1982485e3ce",
+    "source": "sha256:dbb45fcb1e1f481f181d5a45d2b392ef3c6fd4341357de8d0533cc54ec7cb4e7"
+  }
 }
