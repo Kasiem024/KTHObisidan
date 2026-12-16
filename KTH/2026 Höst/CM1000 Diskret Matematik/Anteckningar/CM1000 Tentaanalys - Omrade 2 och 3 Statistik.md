@@ -20,10 +20,12 @@ Filen är strukturerad som en maskinläsbar och självbärande kunskapsbas för 
 ## 1. Examinatorns avgränsningsdirektiv och Provregler (HT2026)
 
 ### 1.1 Verbatim Canvas-meddelande
+
 > *"På äldre skrivningar testades ibland förmågan att visa abstrakta begrepp (t.ex. visa att om f är surjektiv och g är surjektiv så är f∘g surjekiv, eller visa att för alla mängder A,B och C så gäller (A∪B')∩C=(A-C')∪(C-B)). Dessa typer av uppgifter är nyttiga att förstå och kan absolut komma som uppgifter på muntan, men det är inget som jag har tänkt pröva er på för uppgifter tillhörande godkäntdelarna (så kapitel 1,2,3,4,7,8) på skrivningarna.*
 > *Det som jag kommer pröva er på för godkäntdelarna på skrivningarna är mer konkreta beräkningar med givna mängder, funktioner och härledningar. Använd uppgifterna från övningen i onsdags för en indikation på vad jag menar."*
 
 ### 1.2 Didaktisk avgränsning för KS1 och Tentamen (Godkäntdelen)
+
 1. **Skriftliga prov (KS1, KS2, Tenta E-del):**
    - **Inga abstrakta mängdidentitetsbevis** med godtyckliga mängdsymboler $A, B, C$ via lagar eller dubbel inklusion.
    - **Inga abstrakta funktionsbevis** för godtyckliga funktioner $f: A \to B, g: B \to C$ med allkvantorer.
@@ -43,6 +45,7 @@ Filen är strukturerad som en maskinläsbar och självbärande kunskapsbas för 
 ## 2. Område 2: Mängdlära (Fullständig Statistik)
 
 ### 2.1 Översikt och Totalfördelning
+
 - **Totalt antal uppgifter i korpus:** 54 uppgifter över 47 skrivningstillfällen (HT2019–HT2025).
 - **Procentsats av alla tentauppgifter:** $\approx 13,9\,\%$ av korpusens 388 uppgifter.
 
@@ -57,6 +60,7 @@ Filen är strukturerad som en maskinläsbar och självbärande kunskapsbas för 
 | **Totalt** | **54** | **100,0 %** | **8** | — |
 
 ### 2.2 Fördelning per Provtyp (54 uppgifter)
+
 - **KS4 (äldre upplägg):** 9 st
 - **KS1:** 8 st
 - **KS2:** 7 st
@@ -82,6 +86,7 @@ Filen är strukturerad som en maskinläsbar och självbärande kunskapsbas för 
 | `HT2025 KS1 U2b` | Kartesisk prod. | Visa att $((A - B) \times C) \cup ((A \cap B) \times (C - D)) = (A \times (C - D)) \cup ((A - B) \times (C \cap D))$ (valbar mot 2a). | **Gäller.** Elementargument på parnivå med falluppdelning på om $y \in D$ eller $y \in D^c$. |
 
 ### 2.4 Partition av de 54 uppgifterna enligt Lärarens Direktiv
+
 Lärarens direktiv delar upp de 54 historiska uppgifterna i Område 2 i två exakta grupper:
 
 1. **Exkluderade från skriftlig KS1 (flyttade till Munta): Totalt 30 uppgifter (55,6 %)**
@@ -101,6 +106,7 @@ Lärarens direktiv delar upp de 54 historiska uppgifterna i Område 2 i två exa
 ## 3. Område 3: Funktioner (Fullständig Statistik)
 
 ### 3.1 Översikt och Totalfördelning
+
 - **Totalt antal uppgifter i korpus:** 56 uppgifter över 49 skrivningstillfällen (HT2019–HT2025).
 - **Procentsats av alla tentauppgifter:** $\approx 14,4\,\%$ av korpusens 388 uppgifter.
 
@@ -122,18 +128,19 @@ Lärarens direktiv delar upp de 54 historiska uppgifterna i Område 2 i två exa
 | **Reella tal ($\mathbb{R}$ / intervall)** | 17 | 30,4 % | Rationella funktioner $\frac{ax+b}{cx+d}$, polynom, $x^3$, rotuttryck. Inverser och sammansättning. | 2 (25,0 %) |
 | **Ändliga mängder / Par** | 11 | 19,6 % | Funktioner givna som mängder av ordnade par över $A = \{1, 2, 3, 4\}$ eller pildiagram. | 5 (62,5 %) |
 | **Abstrakta funktionslagar** | 10 | 17,9 % | Allmänna satser för godtyckliga funktioner: $f \circ g \text{ injektiv} \implies g \text{ injektiv}$. | 0 (0,0 %) |
-| **Kombinatorisk uppräkning** | 10 | 17,9 % | Antal funktioner $|B|^{|A|}$, surjektioner (Stirlingtal), injektioner. | 0 (0,0 %) |
+| **Kombinatorisk uppräkning** | 10 | 17,9 % | Antal funktioner $\lvert B\rvert ^{\lvert A\rvert }$, surjektioner (Stirlingtal), injektioner. | 0 (0,0 %) |
 | **Heltalsfunktioner ($\mathbb{Z}, \mathbb{N}$)** | 8 | 14,3 % | Golvfunktioner $\lfloor n/2 \rfloor$, $g(n) = (-1)^n n$, delbarhet. | 1 (12,5 %) |
 | **Totalt** | **56** | **100,0 %** | — | **8 (100,0 %)** |
 
 ### 3.3 Historik på KS1 (Samtliga 8 uppgifter, verbatim ur korpus)
+
 På KS1 utgör Reella funktioner och Ändliga parmängder **7 av 8 uppgifter (87,5 %)**:
 
 | Skrivnings-ID | Typ | Domän | Verbatim uppgift ur källan | Verifierat facit och metod |
 | :--- | :--- | :--- | :--- | :--- |
-| `HT2019 KS1 U3` | Invers | Ändliga par | $A = \{1, 2, 3, 4\}, B = \{a, b, c, d\}, f = \{(1, a), (2, b), (3, c), (4, b)\}, C = f(A)$. Ingen bijektiv $h : C \to B$ finns — varför? Ändra $f$ så att en bijektion finns. | Går ej då $|C| = 3 < 4 = |B|$ (olika elementantal omöjliggör bijektion). Ändra till $f = \{(1, a), (2, b), (3, c), (4, d)\} \implies |C| = 4$, välj $h = \iota_B$. |
+| `HT2019 KS1 U3` | Invers | Ändliga par | $A = \{1, 2, 3, 4\}, B = \{a, b, c, d\}, f = \{(1, a), (2, b), (3, c), (4, b)\}, C = f(A)$. Ingen bijektiv $h : C \to B$ finns — varför? Ändra $f$ så att en bijektion finns. | Går ej då $\lvert C\rvert  = 3 < 4 = \lvert B\rvert $ (olika elementantal omöjliggör bijektion). Ändra till $f = \{(1, a), (2, b), (3, c), (4, d)\} \implies \lvert C\rvert  = 4$, välj $h = \iota_B$. |
 | `HT2020 KS1 U3` | Sammansättning | Ändliga par | $A = \{1, 2, 3, 4\}$, $f = \{(1, 2), (2, 1), (3, 4), (4, 3)\}$, $g = \{(1, 2), (2, 3), (3, 4), (4, 1)\}$. Visa att $h = f \circ g \circ f^{-1}$ är en bijektion. | Bijektion. $f$ är sin egen invers ($f^{-1} = f$). Spårning ger $h = \{(1, 4), (2, 1), (3, 2), (4, 3)\}$, som är injektiv och surjektiv. |
-| `HT2021 KS1 U3` | Mängdbild | Ändliga mängder | $E, F$ ändliga med $E \cap F = \{x\}$, $f(E, F) = |E \times F| - |E| - |F| + 1$. Visa $f(E, F) = |E' \times F'|$ där $E' = E \setminus \{x\}, F' = F \setminus \{x\}$. | Faktorisering: $|E'| = |E|-1, |F'| = |F|-1 \implies (|E|-1)(|F|-1) = |E'||F'| = |E' \times F'|$. |
+| `HT2021 KS1 U3` | Mängdbild | Ändliga mängder | $E, F$ ändliga med $E \cap F = \{x\}$, $f(E, F) = \lvert E \times F\rvert  - \lvert E\rvert  - \lvert F\rvert  + 1$. Visa $f(E, F) = \lvert E' \times F'\rvert $ där $E' = E \setminus \{x\}, F' = F \setminus \{x\}$. | Faktorisering: $\lvert E'\rvert  = \lvert E\rvert -1, \lvert F'\rvert  = \lvert F\rvert -1 \implies (\lvert E\rvert -1)(\lvert F\rvert -1) = \lvert E'\rvert \lvert F'\rvert  = \lvert E' \times F'\rvert $. |
 | `HT2022 KS1 U3` | Egenskaper | Ändliga par | $A = \{1, 2, 3, 4\}$ och $f, g, h$ givna som parmängder. Ange vilka sammansättningar som bara består av injektiva respektive surjektiva funktioner. | På en ändlig mängd till sig själv ($A \to A$) är injektiv, surjektiv och bijektiv samma sak. $f, h, \iota$ är bijektiva men $g$ inte (missar 4). |
 | `HT2023 KS1 U3` | Uppräkning | Ändliga par | $A = \{1, 2, 3, 4\}$. (a) Hur många $f$ uppfyller $(1, 2), (2, 3), (3, 1) \in f$? (b) Vilka är injektiva? (c) Vilka är surjektiva? | (a) 4 funktioner (bara $f(4)$ är fritt). (b) Endast den med $f(4)=4$ är injektiv. (c) Samma funktion är den enda surjektiva. |
 | `HT2024 KS1 U3` | Invers | Reella tal ($\mathbb{R}$) | $A = \mathbb{R} \setminus \{a\}, B = \mathbb{R} \setminus \{b\}$, $f(x) = \frac{x-1}{x+2}$. Vilka värden måste $a, b$ ha för att $f$ ska vara bijektiv? Bestäm $a, b$ och bevisa bijektiviteten. | $a = -2$ (nämnaren 0), $b = 1$ (horisontell asymptot / saknat värde). Inversen löses ut: $x = \frac{1+2y}{1-y}$, vilket bevisar bijektivitet. |
@@ -141,6 +148,7 @@ På KS1 utgör Reella funktioner och Ändliga parmängder **7 av 8 uppgifter (87
 | `HT2025 KS1 U3b` | Sammansättning | Reella tal ($\mathbb{R}$) | $f(x) = 2x+1$, $g(x) = x^3$ på $\mathbb{R}$. (a) Visa att $f \circ g \neq g \circ f$. (b) Vilka av $f, g, f \circ g, g \circ f$ är bijektiva? Bevisa påståendet (valbar mot 3a). | (a) Motexempel: $(f \circ g)(1) = 3$ men $(g \circ f)(1) = 27 \implies f \circ g \neq g \circ f$. (b) Alla fyra är bijektiva då $f, g$ är kontinuerliga, strängt växande och går mot $\pm\infty$. |
 
 ### 3.4 Studentens Valda Studieavgränsning
+
 Studenten har valt att utesluta heltalsfunktioner ($\mathbb{Z}$) och kombinatorisk uppräkning och fokusera 100 % på:
 1. **Reella funktioner ($\mathbb{R}$)**:
    - Rationella funktioner med undantagna punkter: $f: \mathbb{R} \setminus \{a\} \to \mathbb{R} \setminus \{b\}$.
@@ -162,11 +170,14 @@ Studenten har valt att utesluta heltalsfunktioner ($\mathbb{Z}$) och kombinatori
 > **Administrativ fälla – Valbara deluppgifter (2a/2b och 3a/3b):**
 > Högst en av deluppgifterna får lösas och lämnas in. **Om lösningar på både 2a och 2b (eller 3a och 3b) lämnas in rättas ingen av dem och området underkänns!** (*"lämnar du in båda rättas ingen"*, HT2022 KS4 U2a, HT2024 KS3 U2a).
 
+<!-- -->
+
 > [!NOTE]
 > **Rättningsprincip vid tentamen:**
 > *"Ingen poängsättning sker, varje lösning är antingen helt rätt eller helt fel – dock bedöms inte lösningar som har slarvfel i sig som felaktiga om slarvfelet inte ändrar den logiska strukturen"* (HT2019 Hemtentamen, HT2021 Omtentamen april).
 
 ### 4.1 Område 2: Mängdlära
+
 1. **Vid motbevis med motexempel:**
    - Ange explicita små mängder (t.ex. $A = \{1\}, B = \emptyset$).
    - Beräkna vänsterledet (VL) och högerledet (HL) separat steg för steg.
@@ -184,6 +195,7 @@ Studenten har valt att utesluta heltalsfunktioner ($\mathbb{Z}$) och kombinatori
    - För tomma mängden gäller alltid: $\emptyset \subset M$ för alla $M$, men $\emptyset \in M$ endast om symbolen $\emptyset$ uttryckligen listas som ett element i $M$.
 
 ### 4.2 Område 3: Funktioner
+
 1. **Formell motivering av Invers ($f^{-1}$):**
    - **Obligatorisk teoremsats:** Skriv alltid: *"En funktion är inverterbar om och endast om den är bijektiv (både injektiv och surjektiv)."*
    - Om en funktion inte är injektiv eller inte är surjektiv: ange ett konkret motexempel och dra slutsatsen: *"Då funktionen inte är injektiv/surjektiv är den inte bijektiv, och därmed saknas invers."*
@@ -219,11 +231,11 @@ flowchart TD
 
 | Område & Typ | Käll-ID i Tentaarkiv | Uppgiftsformulering ur källan | Pedagogiskt Syfte & Metod |
 | :--- | :--- | :--- | :--- |
-| **Område 2: Konkret mängdräkning** | `HT2020 Tentamen januari U2` | $A=\{1..4,7,8\}, B=\{3..7,9\}, C=\{1,2,5..7,10\}$. Beräkna $|(A \cap B) \cup (B \cap C) \times (A \oplus B \oplus C)|$. | Konkret beräkning av snitt, union, symmetrisk differens $\oplus$ och kartesisk produktstorlek ($5 \cdot 4 = 20$). |
+| **Område 2: Konkret mängdräkning** | `HT2020 Tentamen januari U2` | $A=\{1..4,7,8\}, B=\{3..7,9\}, C=\{1,2,5..7,10\}$. Beräkna $\lvert (A \cap B) \cup (B \cap C) \times (A \oplus B \oplus C)\rvert $. | Konkret beräkning av snitt, union, symmetrisk differens $\oplus$ och kartesisk produktstorlek ($5 \cdot 4 = 20$). |
 | **Område 2: Intervall / Delbarhet** | `HT2024 Omtentamen april U2` | $U = \{x \in \mathbb{Z} : -10 \le x \le 10\}$, $A_n = \{n \cdot k\}$. Bestäm $(A_2 - A_4)^c \cap (A_3 - A_2^c)$. | Konkret elementräkning med grundmängd och komplement (ger $\{0\}$). |
 | **Område 2: Nästlade mängder** | `HT2020 Fx1 U2` | $M = \{\emptyset, \{\emptyset\}\}$. Avgör sanningshalt för $\emptyset \subset M$, $\{\emptyset\} \subset M$, $\{\emptyset\} \in M$, etc. | Träna elementrelation ($\in$) mot delmängdsrelation ($\subset$). |
 | **Område 2: Motexempel** | `HT2022 KS1 U2` | Avgör om $(A-B) \cup (B-C) \cup (C-D) \cup (D-A) = A \cup B \cup C \cup D$. | Falsifiering via lika mängder $A=B=C=D=\{1\} \implies \emptyset \neq \{1\}$. |
-| **Område 3: Ändliga par & bijektion** | `HT2019 KS1 U3` | $A=\{1..4\}, B=\{a..d\}, f=\{(1,a),(2,b),(3,c),(4,b)\}, C=f(A)$. Varför finns ingen bijektion $h: C \to B$? Ändra $f$. | Kardinalitetskrav för bijektion ($|C|=3 < 4=|B|$). |
+| **Område 3: Ändliga par & bijektion** | `HT2019 KS1 U3` | $A=\{1..4\}, B=\{a..d\}, f=\{(1,a),(2,b),(3,c),(4,b)\}, C=f(A)$. Varför finns ingen bijektion $h: C \to B$? Ändra $f$. | Kardinalitetskrav för bijektion ($\lvert C\rvert =3 < 4=\lvert B\rvert $). |
 | **Område 3: Ändliga par sammansättning** | `HT2020 KS1 U3` | $A=\{1..4\}, f, g$ parmängder. Visa att $h = f \circ g \circ f^{-1}$ är en bijektion. | Spårning av sammansättningar och invers på ändliga mängder. |
 | **Område 3: Reell funktion med hål** | `HT2024 KS1 U3` | $A = \mathbb{R} \setminus \{a\}, B = \mathbb{R} \setminus \{b\}, f(x) = \frac{x-1}{x+2}$. Bestäm $a, b$ och bevisa bijektivitet. | Rationell funktion: hitta nämnarnollställe $a=-2$ och horisontell asymptot $b=1$, lös ut inversen $x = \frac{1+2y}{1-y}$. |
 | **Område 3: Reell sammansättning** | `HT2025 KS1 U3b` | $f(x)=2x+1, g(x)=x^3$. (a) Visa att $f \circ g \neq g \circ f$. (b) Visa vilka som är bijektiva. | Icke-kommutativitet med motexempel ($x=1 \implies 3 \neq 27$) samt bijektion via sträng monotonitet och gränsvärden. |
