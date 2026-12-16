@@ -4,19 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "13611b23c5d16ae3",
+        "id": "b02168f5640d73af",
         "type": "tabs",
         "children": [
           {
-            "id": "389fc0311d505dad",
+            "id": "7a51a573f6c80036",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/Gamla Tentor/KS1/HT2024 KS1 - Lösningar.pdf"
+                "file": "README.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "HT2024 KS1 - Lösningar"
+              "icon": "lucide-file",
+              "title": "README"
             }
           }
         ]
@@ -83,7 +85,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 341.5
+    "width": 489.5
   },
   "right": {
     "id": "886e6b9c3a0717a0",
@@ -182,8 +184,8 @@
             "state": {
               "type": "review-queue-list-view",
               "state": {},
-              "icon": "lucide-ghost",
-              "title": "review-queue-list-view"
+              "icon": "SpacedRepIcon",
+              "title": "Notes Review Queue"
             }
           }
         ],
@@ -206,8 +208,27 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "389fc0311d505dad",
+  "active": "7a51a573f6c80036",
   "lastOpenFiles": [
+    "temp.md",
+    "README.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/Gensvarskommentarer - James Stark och Ida Ohlsén Baghdassarian.md",
+    "Thesis economics - what we found and what we need.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Reflektion efter gensvarsseminariet.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Gensvar - Förberedelse egen rapport.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/Gensvarskommentarer - Milan Hatami.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Försvarsfrågor.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/Gensvarskommentarer - James Stark och Ida Ohlsen Baghdassarian.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/Temp.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Teori - Skalning över processer och maskiner.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Teori - Simulering i andra domäner och ekonomi.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Teori - Metoden och jämförelserna.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Teori - Fallet DC-sajten och simulatorn.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Teori - Avhandlingens argument.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Tentaplugg - Avhandlingens argument.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Källkontroll - kapitel 2 mot källorna.md",
+    "KTH/2026 Höst/HT100X Examensarbete/Anteckningar/HT100X Teori - Validering och noggrannhetskrav.md",
+    "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/Gamla Tentor/KS1/HT2024 KS1 - Lösningar.pdf",
     "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/Gamla Tentor/KS1/HT2025 KS1 - Lösningar.pdf",
     "KTH/2026 Höst/CM1000 Diskret Matematik/Anteckningar/CM1000 Tentaanalys - Sammanfattning.md",
     "KTH/2026 Höst/CM1000 Diskret Matematik/Anteckningar/CM1000 Tentaanalys - AI-kontext.md",
@@ -231,29 +252,10 @@
     "KTH/2026 Höst/CM1000 Diskret Matematik/Anteckningar/CM1000 Begrepp - Kap 02 Mängdlära.md",
     "KTH/2026 Höst/CM1000 Diskret Matematik/Anteckningar/CM1000 Begrepp - Kap 03 Funktioner.md",
     "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/AI-optimerad Markdown/CM1000 MD.zip",
-    "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/AI-optimerad Markdown/Gamla Tentor/HT2019/hemtenta.md",
-    "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/AI-optimerad Markdown/Gamla Tentor/HT2019/Fx1-solutions.md",
-    "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/AI-optimerad Markdown/Kursinformation/Detaljplanering_HT26.md",
-    "KTH/2026 Höst/CM1000 Diskret Matematik/Filer/Canvas/AI-optimerad Markdown/Kursinformation/KursPM_HT26-1.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor - Nyckelord.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor - Snabbsvar.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 17 Distribuerade transaktioner.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 16 Transaktioner och samtidighetskontroll.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 11 Säkerhet.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 10 Peer-to-peer-system.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 09 Web services.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 06 Indirekt kommunikation.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 05 Fjärranrop.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 04 Interprocesskommunikation.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 02 Systemmodeller.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Tentafrågor och Svar - Kap 01 Karakterisering av distribuerade system.md",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Anteckningar/HI1031 Begrepp - Kap 17 Distribuerade transaktioner.md",
     "temp",
     "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Filer/Canvas/Laborationer/Labb 2/Labb 2 Instruktioner.txt",
     "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Filer/Canvas/Laborationer/Labb 2/Ny(tt) Textdokument.txt",
     "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Filer/Canvas/Laborationer/Labb 2/ProjectApp.pdf",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Filer/Canvas/Laborationer/Labb 2/Obekräftade 424887.crdownload",
-    "KTH/2026 Höst/HI1031 Distribuerade informationssystem/Filer/Canvas/Laborationer/Labb 2/Identity.pdf",
     "Untitled.canvas",
     "KTH/Årskurs 1/Kurser/Industriell ekonomi, grundkurs ME1003/Bilagor/Affärsmodellen Industriell ekonomi Canvas.canvas"
   ]

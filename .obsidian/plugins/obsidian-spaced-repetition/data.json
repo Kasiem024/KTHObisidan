@@ -1,7 +1,7 @@
 {
   "settings": {
     "flashcardTags": [
-      "#CM1000"
+      "#HT100X"
     ],
     "flashcardTagsToIgnore": [
       "#nosr"
@@ -49,8 +49,8 @@
     "initiallyExpandAllSubdecksInTree": false,
     "showContextInCards": true,
     "showIntervalInReviewButtons": true,
-    "flashcardHeightPercentage": 73.15891472868216,
-    "flashcardWidthPercentage": 87.60416666666667,
+    "flashcardHeightPercentage": 73.17365269461078,
+    "flashcardWidthPercentage": 87.59689922480621,
     "flashcardHeightPercentageMobile": 100,
     "flashcardWidthPercentageMobile": 100,
     "flashcardAgainText": "Again",
@@ -81,7 +81,7 @@
     "preferredDateFormatForNoteReviewQueue": "MMM DD YYYY",
     "preferredLocale": "-"
   },
-  "buryDate": "2026-11-08",
+  "buryDate": "2026-12-16",
   "buryList": [],
   "historyDeck": null,
   "scheduleData": {
